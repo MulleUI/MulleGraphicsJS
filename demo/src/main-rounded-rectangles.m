@@ -85,9 +85,9 @@
    point2 = [self convertPoint:point
                        toLayer:layer];
 //   fprintf( stderr, "%s -> %s -> %s\n",
-//                  CGPointCStringDescription( [window mouseLocation]),
-//                  CGPointCStringDescription( point),
-//                  CGPointCStringDescription( point2));
+//                  CGPointUTF8String( [window mouseLocation]),
+//                  CGPointUTF8String( point),
+//                  CGPointUTF8String( point2));
    [layer setMouseLocation:point2];
 }
 
