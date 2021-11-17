@@ -383,7 +383,7 @@ static void   NVGcontext_function_createRadialGradient(js_State *J)
    outr  = js_tonumber( J, 6 + offset);
 
    paint = nvgRadialGradient( nvg, cx1, cy1, inr, outr,
-                              getNVGColor( 0x000000FF), getNVGColor( 0xFFFFFFFF));
+                              CGColorMakeWithUnsignedInteger( 0x000000FF), CGColorMakeWithUnsignedInteger( 0xFFFFFFFF));
 
    NVGpaint_create( J, &paint);
 }
@@ -441,7 +441,7 @@ static void   NVGcontext_function_createLinearGradient(js_State *J)
    ey = js_tonumber( J, 4 + offset);
 
    paint = nvgLinearGradient( nvg, sx, sy, ex, ey,
-                              getNVGColor( 0x000000FF), getNVGColor( 0xFFFFFFFF));
+                              CGColorMakeWithUnsignedInteger( 0x000000FF), CGColorMakeWithUnsignedInteger( 0xFFFFFFFF));
 
    NVGpaint_create( J, &paint);
 }
@@ -1116,7 +1116,7 @@ static struct NVGcolor  getBackgroundColor( js_State *J)
    }
    else
    {
-      black           = getNVGColor( 0x000000FF);
+      black           = CGColorMakeWithUnsignedInteger( 0x000000FF);
       backgroundColor = &black;
    }
    js_pop( J, 1);
@@ -1322,10 +1322,10 @@ static void  global_function_radToDeg(js_State *J)
 /*
  * Color functions
  */
-#define MulleColor_function_createGeneric   mulle_js_push_NVGcolor
+#define CGColor_function_createGeneric   mulle_js_push_NVGcolor
 
 
-static void  MulleColor_function_createRGBf(js_State *J)
+static void  CGColor_function_createRGBf(js_State *J)
 {
    float              rgba[ 3];
    struct NVGcolor    color;
@@ -1335,11 +1335,11 @@ static void  MulleColor_function_createRGBf(js_State *J)
    rgba[ 2] = js_tonumber( J, 3);
 
    color = nvgRGBf( rgba[ 0], rgba[ 1], rgba[ 2]);
-   MulleColor_function_createGeneric( J, color);
+   CGColor_function_createGeneric( J, color);
 }
 
 
-static void  MulleColor_function_createRGBAf(js_State *J)
+static void  CGColor_function_createRGBAf(js_State *J)
 {
    float              rgba[ 4];
    struct NVGcolor    color;
@@ -1350,11 +1350,11 @@ static void  MulleColor_function_createRGBAf(js_State *J)
    rgba[ 3] = js_tonumber( J, 4);
 
    color = nvgRGBAf( rgba[ 0], rgba[ 1], rgba[ 2], rgba[ 3]);
-   MulleColor_function_createGeneric( J, color);
+   CGColor_function_createGeneric( J, color);
 }
 
 
-static void  MulleColor_function_createHSL(js_State *J)
+static void  CGColor_function_createHSL(js_State *J)
 {
    float              hsl[ 3];
    struct NVGcolor    color;
@@ -1364,11 +1364,11 @@ static void  MulleColor_function_createHSL(js_State *J)
    hsl[ 2] = js_tonumber( J, 3);
 
    color = nvgHSL( hsl[ 0],  hsl[ 1],  hsl[ 2]);
-   MulleColor_function_createGeneric( J, color);
+   CGColor_function_createGeneric( J, color);
 }
 
 
-static void  MulleColor_function_createLerpRGBA(js_State *J)
+static void  CGColor_function_createLerpRGBA(js_State *J)
 {
    float              value;
    struct NVGcolor    *color1;
@@ -1382,21 +1382,21 @@ static void  MulleColor_function_createLerpRGBA(js_State *J)
    if( color1 && color2)
    {
       color = nvgLerpRGBA( *color1,  *color2,  value);
-      MulleColor_function_createGeneric( J, color);
+      CGColor_function_createGeneric( J, color);
    }
 }
 
 
-static void  MulleColor_function_createFromCString(js_State *J)
+static void  CGColor_function_createFromCString(js_State *J)
 {
    struct NVGcontext  *nvg;
    char               *s;
    struct NVGcolor    color;
 
    s     = (char *) js_tostring( J, 1);
-   color = MulleColorMakeFromCString( s);
+   color = CGColorMakeWithUTF8String( s);
 
-   MulleColor_function_createGeneric( J, color);
+   CGColor_function_createGeneric( J, color);
 }
 
 
@@ -1587,7 +1587,7 @@ static void   NVGcontext_setter_FillStyle( struct NVGcontext *nvg, js_State *J)
    }
 
    style = (char *) js_tostring( J, -1);
-   color = MulleColorMakeFromCString( style);
+   color = CGColorMakeWithUTF8String( style);
 
    backgroundColor = getBackgroundColor( J);
 
@@ -1635,7 +1635,7 @@ static void   NVGcontext_setter_StrokeStyle( struct NVGcontext *nvg, js_State *J
    if( js_isstring( J, -1))
    {
       style = (char *) js_tostring( J, -1);
-      color = MulleColorMakeFromCString( style);
+      color = CGColorMakeWithUTF8String( style);
       nvgStrokeColor(nvg, color);
       return;
    }
@@ -1901,7 +1901,7 @@ static void   NVGpaint_prototype_addColorStop( js_State *J)
    paint  = js_touserdata( J, 0, NVGPAINT_TAG);
    offset = js_tonumber( J, 1);
    style  = (char *) js_tostring( J, 2 + offset);
-   color  = MulleColorMakeFromCString( style);
+   color  = CGColorMakeWithUTF8String( style);
 
    if( offset == 0.0)
       paint->innerColor = color;
@@ -2195,20 +2195,20 @@ static void   mulle_js_initNVG( js_State *J)
     *
     */
 
-   js_newcfunction( J, MulleColor_function_createRGBf, "nvgRGBf", 3);
+   js_newcfunction( J, CGColor_function_createRGBf, "nvgRGBf", 3);
    js_setglobal( J, "nvgRGBf");
 
-   js_newcfunction( J, MulleColor_function_createRGBAf, "nvgRGBAf", 4);
+   js_newcfunction( J, CGColor_function_createRGBAf, "nvgRGBAf", 4);
    js_setglobal( J, "nvgRGBAf");
 
-   js_newcfunction( J, MulleColor_function_createLerpRGBA, "nvgLerpRGBA", 3);
+   js_newcfunction( J, CGColor_function_createLerpRGBA, "nvgLerpRGBA", 3);
    js_setglobal( J, "nvgLerpRGBA");
 
-   js_newcfunction( J, MulleColor_function_createHSL, "nvgHSL", 3);
+   js_newcfunction( J, CGColor_function_createHSL, "nvgHSL", 3);
    js_setglobal( J, "nvgHSL");
 
-   js_newcfunction( J, MulleColor_function_createFromCString, "MulleColorMakeFromCString", 2);
-   js_setglobal( J, "MulleColorMakeFromCString");
+   js_newcfunction( J, CGColor_function_createFromCString, "CGColorMakeWithUTF8String", 2);
+   js_setglobal( J, "CGColorMakeWithUTF8String");
 
    /*
     *

@@ -22,7 +22,7 @@ my = point[1];
 
 // point is an array
 // js turns arguments into an array
-// 
+//
 [obj setMouseLocation:point];
 
 var cx, cy;
@@ -45,13 +45,13 @@ cy = my;
 
 // vgBeginPath( vg);
 // vgRoundedRect( vg, -12.5, -12.5, 25, 25, 6);
-// vgFillColor( vg, MulleColorMakeFromCString( "red"));
+// vgFillColor( vg, CGColorMakeWithUTF8String( "red"));
 // vgFill( vg);
 
 var colors = ['red', 'black', 'blue', 'green'];
 var n = 25;
 
-for(var i = 0; i < n; i++) 
+for(var i = 0; i < n; i++)
 {
    nvgSave( vg);
       var scale = (1 - i / n) * 20;
@@ -60,13 +60,13 @@ for(var i = 0; i < n; i++)
       nvgScale( vg, scale, scale);
 
       // rotate
-      nvgRotate( vg, (Math.sin( i) / 10) * 7);      
+      nvgRotate( vg, (Math.sin( i) / 10) * 7);
 
       nvgBeginPath( vg);
       nvgRoundedRect( vg, -12.5, -12.5, 25, 25, 6);
-      nvgFillColor( vg, MulleColorMakeFromCString( colors[ i % 4]));
+      nvgFillColor( vg, CGColorMakeWithUTF8String( colors[ i % 4]));
       nvgFill( vg);
-   
+
    nvgRestore( vg);
 }
 

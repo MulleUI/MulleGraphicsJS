@@ -36,7 +36,7 @@
    canvas  = [self canvas];
    @autoreleasepool
    {
-      [context fontWithNameCString:"sans"];   // make this font available for JS
+      [context fontWithNameUTF8String:"sans"];   // make this font available for JS
                                               // for "free"
       js = [MulleJS object];
       [js setObject:@(canvas.size.width)

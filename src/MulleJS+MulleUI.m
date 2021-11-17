@@ -32,7 +32,7 @@ static void   MulleJS_loadImage(js_State *J)
    char                    *repetition;
    NSUInteger              imageFlags;
    CGSize                  size;
-   int                     textureID;
+   NSInteger               imageID;
 
    js_getregistry( J, "MulleJS");
    self = js_touserdata(J, -1, MULLEJS_TAG);
@@ -56,17 +56,17 @@ static void   MulleJS_loadImage(js_State *J)
    context    = [self objectForKey:@"CGContext"];
 
    size      = [image size];
-   textureID = [image textureIDWithContext:context
+   imageID = [image nvgImageWithContext:context
                                 imageFlags:imageFlags];
-   if( textureID == 1)
+   if( imageID == 1)
    {
-      fprintf( stderr, "Could not make a texture out of \"%s\" with flags %ld\n", 
+      fprintf( stderr, "Could not make a texture out of \"%s\" with flags %ld\n",
                         s, (long) imageFlags);
       js_pushundefined( J);
       return;
    }
    mulle_js_push_NVGimage( J,
-                           textureID,
+                           (int) imageID,
                            size.width,
                            size.height,
                            (int) imageFlags & 0x1F);
@@ -94,7 +94,7 @@ static void   MulleJS_loadImage(js_State *J)
 
       [value getBytes:&color];
 
-      // value is a NSValue of CGColorRef
+      // value is a NSValue of CGColor
       mulle_js_push_NVGcolor( J, color);
       js_setglobal( J, "background");
    }

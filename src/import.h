@@ -28,5 +28,9 @@
  */
 
 #import "_MulleGraphicsJS-import.h"
+#ifndef MULLE_GRAPHICS_JS_EXTERN_GLOBAL
+# define MULLE_GRAPHICS_JS_EXTERN_GLOBAL MULLE_C_EXTERN_GLOBAL
+#endif
+
 
 /* You can add some more import statements here */
