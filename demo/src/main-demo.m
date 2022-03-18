@@ -1,4 +1,4 @@
-#import <MulleUICore/MulleUICore.h>
+#import "import.h"
 #import <MulleGraphicsJS/MulleGraphicsJS.h>
 
 
@@ -55,7 +55,7 @@ static void   setupSceneInView( UIView *contentPlane)
 
    layer = [JSLayer layerWithFrame:frame];
    view  = [UIView viewWithLayer:layer];
-   [view setBackgroundColor:CGColorMakeRGBA( 1.0, 1.0, 1.0, 1.0)];
+   [view setBackgroundColor:CGColorMakeWithRGBA( 1.0, 1.0, 1.0, 1.0)];
    [contentPlane addSubview:view];
 }
 
@@ -70,13 +70,12 @@ int   main( int argc, char *argv[])
       window = [UIWindow windowWithFrame:CGRectMake( 0.0, 0.0, 800.0, 600.0)];
       assert( window);
 
-      [window setBackgroundColor:CGColorMakeRGBA( 0.33, 0.33, 0.33, 1.0)];
+      [window setBackgroundColor:CGColorMakeWithRGBA( 0.33, 0.33, 0.33, 1.0)];
 
       setupSceneInView( [window contentPlane]);
 
       [app addWindow:window];
-      [window renderLoop];
    }
-   return( [app terminate]);
+   return( [app run]);
 }
 

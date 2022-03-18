@@ -383,7 +383,7 @@ static void   NVGcontext_function_createRadialGradient(js_State *J)
    outr  = js_tonumber( J, 6 + offset);
 
    paint = nvgRadialGradient( nvg, cx1, cy1, inr, outr,
-                              CGColorMakeWithUnsignedInteger( 0x000000FF), CGColorMakeWithUnsignedInteger( 0xFFFFFFFF));
+                              CGColorMakeWithHexColor( 0x000000FF), CGColorMakeWithHexColor( 0xFFFFFFFF));
 
    NVGpaint_create( J, &paint);
 }
@@ -441,7 +441,7 @@ static void   NVGcontext_function_createLinearGradient(js_State *J)
    ey = js_tonumber( J, 4 + offset);
 
    paint = nvgLinearGradient( nvg, sx, sy, ex, ey,
-                              CGColorMakeWithUnsignedInteger( 0x000000FF), CGColorMakeWithUnsignedInteger( 0xFFFFFFFF));
+                              CGColorMakeWithHexColor( 0x000000FF), CGColorMakeWithHexColor( 0xFFFFFFFF));
 
    NVGpaint_create( J, &paint);
 }
@@ -1116,7 +1116,7 @@ static struct NVGcolor  getBackgroundColor( js_State *J)
    }
    else
    {
-      black           = CGColorMakeWithUnsignedInteger( 0x000000FF);
+      black           = CGColorMakeWithHexColor( 0x000000FF);
       backgroundColor = &black;
    }
    js_pop( J, 1);

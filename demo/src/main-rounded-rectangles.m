@@ -1,4 +1,4 @@
-#import <MulleUICore/MulleUICore.h>
+#import "import.h"
 #import <MulleGraphicsJS/MulleGraphicsJS.h>
 
 
@@ -69,14 +69,14 @@
    return( [JSLayer class]);
 }
 
-- (void) willRenderWithAbsoluteTime:(CAAbsoluteTime) time
+- (void) willRenderWithAbsoluteTime:(mulle_absolutetime_t) time
 {
    UIWindow   *window;
    JSLayer    *layer;
    CGPoint    point;
    CGPoint    point2;
 
-   window = [self window];
+   window = (UIWindow *) [self window];
    layer  = (JSLayer *) [self layer];
 
    // may have to translate to view
@@ -104,7 +104,7 @@ static void   setupSceneInView( UIView *contentPlane)
    frame = UIEdgeInsetsInsetRect( frame, UIEdgeInsetsMake( 10, 10, 10, 10));
 
    view  = [JSView viewWithFrame:frame];
-   [view setBackgroundColor:CGColorMakeRGBA( 1.0, 1.0, 1.0, 1.0)];
+   [view setBackgroundColor:CGColorMakeWithRGBA( 1.0, 1.0, 1.0, 1.0)];
    [contentPlane addSubview:view];
 
    [[view window] addToDelegateViews:view];  // now window is available after being added to contentPlane
@@ -121,13 +121,12 @@ int   main( int argc, char *argv[])
       window = [UIWindow windowWithFrame:CGRectMake( 0.0, 0.0, 800.0, 600.0)];
       assert( window);
 
-      [window setBackgroundColor:CGColorMakeRGBA( 0.33, 0.33, 0.33, 1.0)];
+      [window setBackgroundColor:CGColorMakeWithRGBA( 0.33, 0.33, 0.33, 1.0)];
 
       setupSceneInView( [window contentPlane]);
 
       [app addWindow:window];
-      [window renderLoop];
    }
-   return( [app terminate]);
+   return( [app run]);
 }
 

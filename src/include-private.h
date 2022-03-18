@@ -33,7 +33,23 @@
 /* You can add some more include statements here */
 #include <mujs.h>
 #include <mulle-layout/mulle-layout.h>
-#include <MulleCG/CGColor.h>
 #include <mulle-allocator/mulle-allocator.h>
+
+#include <MulleCG/_MulleCG-provide.h>
+
+
+// TODO: this is ugly. The problem is that header inclusion for Objective-C
+//       is nice and working well, but getting C headers from Objective-C to
+//       properly inherit, is sketchy
+
+#ifndef CG_COLOR_DEFINED
+typedef struct NVGcolor   CGColor;
+# define CG_COLOR_DEFINED
+# ifndef NO_WARN_CG_COLOR_DEFINED
+#  warning "mulle_graphics_js_include_private_h__ defines CG_COLOR_DEFINED"
+# endif
+#endif
+
+#include <mulle-color/mulle-color.h>
 
 #endif

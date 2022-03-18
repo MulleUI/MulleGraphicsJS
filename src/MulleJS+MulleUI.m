@@ -33,6 +33,7 @@ static void   MulleJS_loadImage(js_State *J)
    NSUInteger              imageFlags;
    CGSize                  size;
    NSInteger               imageID;
+   CGImage                 *cgImage;
 
    js_getregistry( J, "MulleJS");
    self = js_touserdata(J, -1, MULLEJS_TAG);
@@ -55,21 +56,23 @@ static void   MulleJS_loadImage(js_State *J)
    imageFlags = mulle_js_parse_repetition( repetition, 0);
    context    = [self objectForKey:@"CGContext"];
 
-   size      = [image size];
-   imageID = [image nvgImageWithContext:context
-                                imageFlags:imageFlags];
-   if( imageID == 1)
+   cgImage = [image cgImageWithContext:context
+                            imageFlags:imageFlags];
+   if( cgImage == nil)
    {
       fprintf( stderr, "Could not make a texture out of \"%s\" with flags %ld\n",
                         s, (long) imageFlags);
       js_pushundefined( J);
       return;
    }
+
+   // TODO: why do we need to push imageFlags here ?
+   size = [image size];
    mulle_js_push_NVGimage( J,
-                           (int) imageID,
+                           (int) [cgImage imageID],
                            size.width,
                            size.height,
-                           (int) imageFlags & 0x1F);
+                           (int) [cgImage imageFlags]);
 }
 
 
