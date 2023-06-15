@@ -23,16 +23,12 @@ static void   MulleJS_loadImage(js_State *J)
 {
    char                    *s;
    NSString                *key;
-   char                    *type;
-   id                      value;
    MulleJS                 *self;
    id <CGBitmapDrawable>   image;
    CGContext               *context;
-   struct MulleJSImage     *pointer;
    char                    *repetition;
    NSUInteger              imageFlags;
    CGSize                  size;
-   NSInteger               imageID;
    CGImage                 *cgImage;
 
    js_getregistry( J, "MulleJS");
@@ -116,7 +112,6 @@ static void   MulleJS_objectForKey(js_State *J)
    char       *type;
    id         value;
    MulleJS    *self;
-   void       *pointer;
 
    js_getregistry( J, "MulleJS");
    self = js_touserdata(J, -1, MULLEJS_TAG);

@@ -1,0 +1,12 @@
+
+# MulleGraphicsJS
+
+#### 🌟 MulleGraphicsJS javascript support
+
+Do HTML5 canvas like drawing on MulleGraphics with Javascript.
+
+
+MulleJS builds on the MulleObjCStandardFoundation, so basic classes like
+NSString and NSArray are available.
+
+
