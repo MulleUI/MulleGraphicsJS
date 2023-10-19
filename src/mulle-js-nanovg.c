@@ -369,7 +369,7 @@ static void   NVGcontext_function_createRadialGradient(js_State *J)
 {
    struct NVGcontext    *nvg;
    struct NVGpaint      paint;
-   float                cx1, cy1, cx2, cy2, inr, outr;
+   float                cx1, cy1, inr, outr;
    int                  offset;
 
    offset = 0;
@@ -394,8 +394,7 @@ static void   NVGcontext_global_function_radialGradient(js_State *J)
 {
    struct NVGcontext    *nvg;
    struct NVGpaint      paint;
-   struct NVGpaint     *pointer;
-   float                cx1, cy1, cx2, cy2, inr, outr;
+   float                cx1, cy1, inr, outr;
    struct NVGcolor      *color1;
    struct NVGcolor      *color2;
    int                  offset;
@@ -425,10 +424,9 @@ static void   NVGcontext_global_function_radialGradient(js_State *J)
 static void   NVGcontext_function_createLinearGradient(js_State *J)
 {
    struct NVGcontext   *nvg;
-   struct NVGpaint      paint;
-   struct NVGpaint      *pointer;
-   float                sx, sy, ex, ey;
-   int                  offset;
+   struct NVGpaint     paint;
+   float               sx, sy, ex, ey;
+   int                 offset;
 
    offset = 1;
    if( ! js_isuserdata( J, 0 + offset, NVGCONTEXT_TAG))
@@ -552,7 +550,6 @@ static void   NVGcontext_function_createPattern(js_State *J)
   struct mulle_js_nvgimage  *image;
    char                 *repetition;
    int                  flags;
-   int                  handle;
    int                  offset;
 
    offset = 1;
@@ -588,13 +585,11 @@ static void   NVGcontext_function_createPattern(js_State *J)
 
 static void   NVGcontext_function_imagePattern(js_State *J)
 {
-   struct NVGcontext         *nvg;
-   struct NVGpaint           paint;
-   float                     ox, oy, ex, ey, angle, alpha;
-   struct mulle_js_nvgimage  *image;
-   struct NVGcolor           *color1;
-   struct NVGcolor           *color2;
-   int                       offset;
+   struct NVGcontext          *nvg;
+   struct NVGpaint            paint;
+   float                      ox, oy, ex, ey, angle, alpha;
+   struct mulle_js_nvgimage   *image;
+   int                        offset;
 
    offset = 1;
    if( ! js_isuserdata( J, 0 + offset, NVGCONTEXT_TAG))
@@ -628,10 +623,9 @@ static void   NVGcontext_function_quadraticCurveTo(js_State *J)
 /* only used globally, not sure if argument shouldnt be a nvgColor */
 static void   NVGcontext_function_setStrokeColor(js_State *J)
 {
-   struct NVGcontext  *nvg;
-   char               *style;
-   NVGcolor           *color;
-   int                offset;
+   struct NVGcontext   *nvg;
+   NVGcolor            *color;
+   int                 offset;
 
    offset = 1;
    if( ! js_isuserdata( J, 0 + offset, NVGCONTEXT_TAG))
@@ -648,10 +642,9 @@ static void   NVGcontext_function_setStrokeColor(js_State *J)
 
 static void   NVGcontext_function_setStrokePaint(js_State *J)
 {
-   struct NVGcontext  *nvg;
-   char               *style;
-   NVGpaint           *paint;
-   int                offset;
+   struct NVGcontext   *nvg;
+   NVGpaint            *paint;
+   int                 offset;
 
    offset = 1;
    if( ! js_isuserdata( J, 0 + offset, NVGCONTEXT_TAG))
@@ -670,7 +663,6 @@ static void   NVGcontext_function_setStrokePaint(js_State *J)
 static void   NVGcontext_function_setFillPaint(js_State *J)
 {
    struct NVGcontext  *nvg;
-   char               *style;
    NVGpaint           *paint;
    int                offset;
 
@@ -704,7 +696,9 @@ static void   NVGcontext_function_setTextColor(js_State *J)
    textColor       = js_touserdata( J, 1 + offset, NVGCOLOR_TAG);
    backgroundColor = js_touserdata( J, 2 + offset, NVGCOLOR_TAG);
 
-   nvgTextColor( nvg, *textColor, *backgroundColor); // TODO: use textColor
+   nvgTextColor( nvg, *textColor);
+   nvgTextBackgroundColor( nvg, *backgroundColor);
+ // TODO: use textColor
 
    js_pushundefined( J);
 }
@@ -738,7 +732,6 @@ static void   NVGcontext_function_setFontSize(js_State *J)
 static void   NVGcontext_function_setFillColor(js_State *J)
 {
    struct NVGcontext  *nvg;
-   char               *style;
    NVGcolor           *color;
    int                offset;
 
@@ -891,7 +884,7 @@ static void   NVGcontext_function_fillText(js_State *J)
    struct NVGcontext  *nvg;
    char               *text;
    float              x, y;
-   float              maxWidth;
+//   float              maxWidth;
    int                offset;
 
    offset = 1;
@@ -902,7 +895,7 @@ static void   NVGcontext_function_fillText(js_State *J)
    text     = (char *) js_tostring( J, 1 + offset);
    x        = js_tonumber( J, 2 + offset);
    y        = js_tonumber( J, 3 + offset);
-   maxWidth = js_tonumber( J, 4 + offset); // undefine == NAN
+   // maxWidth = js_tonumber( J, 4 + offset); // undefine == NAN
 
    nvgText( nvg, x, y, text, NULL);
 
@@ -1129,7 +1122,6 @@ static void   NVGcontext_function_clearRect(js_State *J)
 {
    struct NVGcontext  *nvg;
    CGRect             rect;
-   NVGcolor           black;
    NVGcolor           backgroundColor;
    int                offset;
 
@@ -1389,7 +1381,6 @@ static void  CGColor_function_createLerpRGBA(js_State *J)
 
 static void  CGColor_function_createFromCString(js_State *J)
 {
-   struct NVGcontext  *nvg;
    char               *s;
    struct NVGcolor    color;
 
@@ -1449,8 +1440,7 @@ static struct mulle_cstringfunctionpointerpair
 
 static void   NVGcontext_setter_GlobalAlpha( struct NVGcontext *nvg, js_State *J)
 {
-   float      value;
-   NVGcolor   color;
+   float   value;
 
    value = js_tonumber( J, -1);
    nvgGlobalAlpha(nvg, value);
@@ -1518,7 +1508,6 @@ static void   NVGcontext_setter_GlobalCompositeOperation( struct NVGcontext *nvg
 static void   NVGcontext_setter_LineCap( struct NVGcontext *nvg, js_State *J)
 {
    char       *s;
-   NVGcolor   color;
    int        cap;
 
    cap = NVG_BUTT;
@@ -1535,9 +1524,8 @@ static void   NVGcontext_setter_LineCap( struct NVGcontext *nvg, js_State *J)
 
 static void   NVGcontext_setter_LineJoin( struct NVGcontext *nvg, js_State *J)
 {
-   char       *s;
-   NVGcolor   color;
-   int        join;
+   char   *s;
+   int    join;
 
    join = NVG_MITER;
    s    = (char *) js_tostring( J, -1);
@@ -1553,8 +1541,7 @@ static void   NVGcontext_setter_LineJoin( struct NVGcontext *nvg, js_State *J)
 
 static void   NVGcontext_setter_LineWidth( struct NVGcontext *nvg, js_State *J)
 {
-   float      value;
-   NVGcolor   color;
+   float   value;
 
    value = js_tonumber( J, -1);
    nvgStrokeWidth(nvg, value);
@@ -1563,8 +1550,7 @@ static void   NVGcontext_setter_LineWidth( struct NVGcontext *nvg, js_State *J)
 
 static void   NVGcontext_setter_MiterLimit( struct NVGcontext *nvg, js_State *J)
 {
-   float      value;
-   NVGcolor   color;
+   float   value;
 
    value = js_tonumber( J, -1);
    nvgMiterLimit(nvg, value);
@@ -1591,7 +1577,9 @@ static void   NVGcontext_setter_FillStyle( struct NVGcontext *nvg, js_State *J)
 
    backgroundColor = getBackgroundColor( J);
 
-   nvgTextColor( nvg, color, backgroundColor); // TODO: use textColor
+   nvgTextColor( nvg, color);
+   nvgTextBackgroundColor( nvg, backgroundColor);
+ // TODO: use textColor
    nvgFillColor( nvg, color);
 }
 
@@ -1749,8 +1737,6 @@ static int   NVGcontext_GetProperty(js_State *J, void *userdata, const char *key
 
 static int   NVGcontext_PutProperty(js_State *J, void *userdata, const char *key)
 {
-   char                        *style;
-   NVGcolor                    color;
    struct NVGcontext           *nvg = userdata;
    NVGcontextPropertyFunction  *f;
 
@@ -1837,8 +1823,7 @@ static struct mulle_js_function_table  NVGcontext_function_table[] =
 
 static void   mulle_js_initNVGcontext( js_State *J)
 {
-   struct NVGcontext    *nvg;
-   char                 *s;
+   char   *s;
 
    if( mulle_js_isdefined_registry( J, "nvgContext"))
       return;
@@ -1922,8 +1907,7 @@ static struct mulle_js_function_table  NVGpaint_function_table[] =
 
 static void   mulle_js_initNVGpaint( js_State *J)
 {
-   struct NVGcontext    *nvg;
-   char                 *s;
+   char   *s;
 
    if( mulle_js_isdefined_registry( J, NVGPAINT_TAG))
       return;
@@ -1982,10 +1966,6 @@ void  mulle_js_push_NVGcolor(js_State *J, struct NVGcolor color)
 
 static void   mulle_js_initNVGcolor( js_State *J)
 {
-   struct NVGcontext   *nvg;
-   char                *s;
-   int                 defined;
-
    if( mulle_js_isdefined_registry( J, NVGCOLOR_TAG))
       return;
 
@@ -2033,9 +2013,6 @@ void   mulle_js_push_NVGimage( js_State *J, int handle, float w, float h, int fl
 
 static void   mulle_js_initNVGimage( js_State *J)
 {
-   struct NVGcontext    *nvg;
-   char                 *s;
-
 // create a new property object
    js_getglobal(J, "Object");
    js_getproperty(J, -1, "prototype");

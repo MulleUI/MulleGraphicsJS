@@ -27,7 +27,7 @@ static void   MulleJS_loadImage(js_State *J)
    id <CGBitmapDrawable>   image;
    CGContext               *context;
    char                    *repetition;
-   NSUInteger              imageFlags;
+   NSUInteger              textureFlags;
    CGSize                  size;
    CGImage                 *cgImage;
 
@@ -49,26 +49,26 @@ static void   MulleJS_loadImage(js_State *J)
    repetition = "";
    if( js_isdefined( J, 2))
       repetition = (char *) js_tostring(J, 2);
-   imageFlags = mulle_js_parse_repetition( repetition, 0);
+   textureFlags = mulle_js_parse_repetition( repetition, 0);
    context    = [self objectForKey:@"CGContext"];
 
    cgImage = [image cgImageWithContext:context
-                            imageFlags:imageFlags];
+                          textureFlags:textureFlags];
    if( cgImage == nil)
    {
       fprintf( stderr, "Could not make a texture out of \"%s\" with flags %ld\n",
-                        s, (long) imageFlags);
+                        s, (long) textureFlags);
       js_pushundefined( J);
       return;
    }
 
-   // TODO: why do we need to push imageFlags here ?
+   // TODO: why do we need to push textureFlags here ?
    size = [image size];
    mulle_js_push_NVGimage( J,
-                           (int) [cgImage imageID],
+                           (int) [cgImage textureID],
                            size.width,
                            size.height,
-                           (int) [cgImage imageFlags]);
+                           (int) [cgImage textureFlags]);
 }
 
 

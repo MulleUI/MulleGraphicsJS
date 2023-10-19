@@ -55,9 +55,6 @@ void   mulle_js_push_CGPoint( js_State *J, CGPoint point)
 
 static void   mulle_js_init_CGPoint( js_State *J)
 {
-   struct NVGcontext    *nvg;
-   char                 *s;
-
 // create a new property object
    js_getglobal(J, "Object");
    js_getproperty(J, -1, "prototype");

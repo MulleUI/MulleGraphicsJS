@@ -38,6 +38,7 @@
 #include <MulleCG/_MulleCG-provide.h>
 
 
+#if 0
 // TODO: this is ugly. The problem is that header inclusion for Objective-C
 //       is nice and working well, but getting C headers from Objective-C to
 //       properly inherit, is sketchy
@@ -51,5 +52,7 @@ typedef struct NVGcolor   CGColor;
 #endif
 
 #include <mulle-color/mulle-color.h>
+
+#endif
 
 #endif

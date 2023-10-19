@@ -23,13 +23,14 @@
 }
 
 
-- (void) drawInContext:(CGContext *) context
+- (BOOL) drawInContext:(CGContext *) context
 {
    CGRect              canvas;
    MulleJS             *js;
    struct NVGcontext   *nvg;
 
-   [super drawInContext:context];
+   if( ! [super drawInContext:context])
+      return( NO);
 
    nvg     = CGContextGetNVGContext( context);
    // clip javascript drawing
@@ -53,6 +54,7 @@
              forKey:@"mousePointY"];
       [js runScriptFileCString:"rounded-rectangles.js"];
    }
+   return( YES);
 }
 
 @end
@@ -123,7 +125,7 @@ int   main( int argc, char *argv[])
 
       [window setBackgroundColor:CGColorMakeWithRGBA( 0.33, 0.33, 0.33, 1.0)];
 
-      setupSceneInView( [window contentPlane]);
+      setupSceneInView( [window contentView]);
 
       [app addWindow:window];
    }

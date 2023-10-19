@@ -9,8 +9,15 @@
  *
  *      mulle-sde environment set MULLE_MATCH_TO_C_RUN DISABLE
  */
+#ifndef mulle_graphics_j_s_export_h__
+#define mulle_graphics_j_s_export_h__
+
+
 #import "MulleJS+Canvas.h"
 #import "MulleJS+Layout.h"
 #import "MulleJS+Math.h"
 #import "MulleJS+MulleUI.h"
 #import "MulleObjCLoader+MulleGraphicsJS.h"
+
+
+#endif

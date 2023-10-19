@@ -9,6 +9,13 @@
  *
  *      mulle-sde environment set MULLE_MATCH_TO_C_RUN DISABLE
  */
+#ifndef mulle_graphics_j_s_provide_h__
+#define mulle_graphics_j_s_provide_h__
+
+
 #include "mulle-js-layout.h"
 #include "mulle-js-math.h"
 #include "mulle-js-nanovg.h"
+
+
+#endif
