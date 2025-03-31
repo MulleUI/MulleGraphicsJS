@@ -11,29 +11,50 @@
  *
  */
 
-// You can tweak the following #import with these commands.
-// (Use 1D123AC8-33B7-4407-B95C-F3149408D6AF instead of MulleGraphicsJS if there are duplicate entries)
-//    remove #import: : `mulle-sde dependency mark MulleGraphicsJS no-header`
-//    rename:              `mulle-sde dependency|library set MulleGraphicsJS include whatever.h`
-//    reorder:             `mulle-sde dependency move MulleGraphicsJS <up|down>`
-//    toggle #import:     `mulle-sde dependency mark MulleGraphicsJS [no-]import`
-//    toggle public:       `mulle-sde dependency mark MulleGraphicsJS [no-]public`
-//    toggle optional:     `mulle-sde dependency mark MulleGraphicsJS [no-]require`
-//    remove for platform: `mulle-sde dependency mark MulleGraphicsJS no-platform-<uname>`
+// To remove the following dependency (headers and library) completely:
+//   `mulle-sde dependency remove MulleGraphicsJS`
+// (Use 1D123AC8-33B7-4407-B95C-F3149408D6AF instead of MulleGraphicsJS, if there are duplicate entries)
+//
+// You can tweak the following #import with these commands:
+//    remove #import      : `mulle-sde dependency mark MulleGraphicsJS no-header`
+//    rename              : `mulle-sde dependency|library set MulleGraphicsJS include whatever.h`
+//    reorder             : `mulle-sde dependency move MulleGraphicsJS <up|down>`
+//    toggle #import      : `mulle-sde dependency mark MulleGraphicsJS [no-]import`
+//    toggle public       : `mulle-sde dependency mark MulleGraphicsJS [no-]public`
+//    toggle optional     : `mulle-sde dependency mark MulleGraphicsJS [no-]require`
+//    remove for platform : `mulle-sde dependency mark MulleGraphicsJS no-platform-<uname>`
 //        (use `mulle-sourcetree-to-c --unames` to list known values)
 #import <MulleGraphicsJS/MulleGraphicsJS.h>   // MulleGraphicsJS
 
-// You can tweak the following #import with these commands.
-// (Use 11F5101F-02F7-4474-BBAE-75AAD07E78B3 instead of MulleUI if there are duplicate entries)
-//    remove #import: : `mulle-sde dependency mark MulleUI no-header`
-//    rename:              `mulle-sde dependency|library set MulleUI include whatever.h`
-//    reorder:             `mulle-sde dependency move MulleUI <up|down>`
-//    toggle #import:     `mulle-sde dependency mark MulleUI [no-]import`
-//    toggle public:       `mulle-sde dependency mark MulleUI [no-]public`
-//    toggle optional:     `mulle-sde dependency mark MulleUI [no-]require`
-//    remove for platform: `mulle-sde dependency mark MulleUI no-platform-<uname>`
+// To remove the following dependency (headers and library) completely:
+//   `mulle-sde dependency remove MulleUI`
+// (Use 11F5101F-02F7-4474-BBAE-75AAD07E78B3 instead of MulleUI, if there are duplicate entries)
+//
+// You can tweak the following #import with these commands:
+//    remove #import      : `mulle-sde dependency mark MulleUI no-header`
+//    rename              : `mulle-sde dependency|library set MulleUI include whatever.h`
+//    reorder             : `mulle-sde dependency move MulleUI <up|down>`
+//    toggle #import      : `mulle-sde dependency mark MulleUI [no-]import`
+//    toggle public       : `mulle-sde dependency mark MulleUI [no-]public`
+//    toggle optional     : `mulle-sde dependency mark MulleUI [no-]require`
+//    remove for platform : `mulle-sde dependency mark MulleUI no-platform-<uname>`
 //        (use `mulle-sourcetree-to-c --unames` to list known values)
 #import <MulleUI/MulleUI.h>   // MulleUI
+
+// To remove the following dependency (headers and library) completely:
+//   `mulle-sde dependency remove MulleGFXFoundation`
+// (Use 4798986D-B39F-4D04-9CD5-3CDBB1C9726E instead of MulleGFXFoundation, if there are duplicate entries)
+//
+// You can tweak the following #import with these commands:
+//    remove #import      : `mulle-sde dependency mark MulleGFXFoundation no-header`
+//    rename              : `mulle-sde dependency|library set MulleGFXFoundation include whatever.h`
+//    reorder             : `mulle-sde dependency move MulleGFXFoundation <up|down>`
+//    toggle #import      : `mulle-sde dependency mark MulleGFXFoundation [no-]import`
+//    toggle public       : `mulle-sde dependency mark MulleGFXFoundation [no-]public`
+//    toggle optional     : `mulle-sde dependency mark MulleGFXFoundation [no-]require`
+//    remove for platform : `mulle-sde dependency mark MulleGFXFoundation no-platform-<uname>`
+//        (use `mulle-sourcetree-to-c --unames` to list known values)
+#import <MulleGFXFoundation/MulleGFXFoundation.h>   // MulleGFXFoundation
 
 #ifdef __has_include
 # if __has_include( "_demos-include.h")

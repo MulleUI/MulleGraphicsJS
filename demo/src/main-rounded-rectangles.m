@@ -2,7 +2,7 @@
 #import <MulleGraphicsJS/MulleGraphicsJS.h>
 
 
-@interface JSLayer : CALayer
+@interface JSLayer : CGGraphicsLayer
 {
 }
 @property( assign) CGPoint   mouseLocation;
@@ -14,12 +14,12 @@
 
 - (void) print:(double) x
 {
-   fprintf( stderr, "JS: %.2f\n", x);
+   mulle_fprintf( stderr, "JS: %.2f\n", x);
 }
 
 - (void) printString:(NSString *) s
 {
-   fprintf( stderr, "JS: %s\n", [s UTF8String]);
+   mulle_fprintf( stderr, "JS: %@\n", s);
 }
 
 
@@ -47,7 +47,9 @@
       [js setObject:[NSValue valueWithPointer:nvg]
              forKey:@"nvgContext"];
       [js setObject:self
-             forKey:@"CALayer"];
+             forKey:@"CGGraphicsLayer"];
+      [js setObject:[NSValue valueWithCGPoint:_mouseLocation]
+             forKey:@"point"];
       [js setObject:@(_mouseLocation.x)
              forKey:@"mousePointX"];
       [js setObject:@(_mouseLocation.y)
@@ -71,19 +73,21 @@
    return( [JSLayer class]);
 }
 
-- (void) willRenderWithAbsoluteTime:(mulle_absolutetime_t) time
+
+- (UIWindowDisplayBits) willLayoutWithAbsoluteTime:(mulle_absolutetime_t) time
 {
-   UIWindow   *window;
-   JSLayer    *layer;
-   CGPoint    point;
-   CGPoint    point2;
+   UIWindow              *window;
+   JSLayer               *layer;
+   CGPoint               point;
+   CGPoint               point2;
+   UIWindowDisplayBits   returnBits;
 
    window = (UIWindow *) [self window];
    layer  = (JSLayer *) [self layer];
 
    // may have to translate to view
-   point  = [window convertPoint:[window mouseLocation]
-                          toView:self];
+   point  =  [[window view] convertPoint:[window mouseLocation]
+                                  toView:self];
    point2 = [self convertPoint:point
                        toLayer:layer];
 //   fprintf( stderr, "%s -> %s -> %s\n",
@@ -91,25 +95,28 @@
 //                  CGPointUTF8String( point),
 //                  CGPointUTF8String( point2));
    [layer setMouseLocation:point2];
+
+   returnBits = 0;
+   return( returnBits);
 }
 
 @end
 
 
-static void   setupSceneInView( UIView *contentPlane)
+static void   setupSceneInView( UIView *contentView)
 {
    UIView   *view;
    CGRect   frame;
    JSLayer  *layer;
 
-   frame = [contentPlane contentRect];
+   frame = [contentView contentRect];
    frame = UIEdgeInsetsInsetRect( frame, UIEdgeInsetsMake( 10, 10, 10, 10));
 
    view  = [JSView viewWithFrame:frame];
    [view setBackgroundColor:CGColorMakeWithRGBA( 1.0, 1.0, 1.0, 1.0)];
-   [contentPlane addSubview:view];
+   [contentView addSubview:view];
 
-   [[view window] addToDelegateViews:view];  // now window is available after being added to contentPlane
+   [[view window] addToLayoutDelegates:view];  // now window is available after being added to contentView
 }
 
 
@@ -129,6 +136,6 @@ int   main( int argc, char *argv[])
 
       [app addWindow:window];
    }
-   return( [app run]);
+   return( [app runApp]);
 }
 

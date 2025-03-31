@@ -9,8 +9,8 @@
  *
  *      mulle-sde environment set MULLE_MATCH_TO_C_RUN DISABLE
  */
-#ifndef mulle_graphics_j_s_export_h__
-#define mulle_graphics_j_s_export_h__
+#ifndef _mulle_graphics_j_s__export_h__
+#define _mulle_graphics_j_s__export_h__
 
 
 #import "MulleJS+Canvas.h"

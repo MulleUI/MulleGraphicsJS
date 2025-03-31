@@ -2,7 +2,7 @@
 #import <MulleGraphicsJS/MulleGraphicsJS.h>
 
 
-@interface JSLayer : CALayer
+@interface JSLayer : CGGraphicsLayer
 @end
 
 
@@ -78,6 +78,6 @@ int   main( int argc, char *argv[])
 
       [app addWindow:window];
    }
-   return( [app run]);
+   return( [app runApp]);
 }
 

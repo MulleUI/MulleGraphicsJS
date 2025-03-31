@@ -1,7 +1,7 @@
 var vg=$('nvgContext');
 
 
-var obj = $('CALayer');
+var obj = $('CGGraphicsLayer');
 
 // [obj print:1848.48882];
 
