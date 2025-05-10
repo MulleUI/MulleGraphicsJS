@@ -37,7 +37,7 @@
       [js setObject:@(canvas.size.height)
              forKey:@"height"];
 
-      [js runScriptFileCString:"demo.js"];
+      [js runScriptFileUTF8String:"demo.js"];
    }
    return( YES);
 }
@@ -75,7 +75,7 @@ int   main( int argc, char *argv[])
       [window setBackgroundColor:CGColorMakeWithRGBA( 0.33, 0.33, 0.33, 1.0)];
 
       setupSceneInView( [window contentView]);
-
+      [window setFrameRateHz:30.0];
       [app addWindow:window];
    }
    return( [app runApp]);
