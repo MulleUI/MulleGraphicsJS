@@ -25,5 +25,5 @@ src/mulle-js-nanovg.c
 # contents selected with patternfile ??-source--stage2-sources
 #
 set( STAGE2_SOURCES
-src/MulleObjCLoader+MulleGraphicsJS.m
+src/MulleObjCDeps+MulleGraphicsJS.m
 )

@@ -489,14 +489,14 @@ static void   NVGcontext_global_function_boxGradient(js_State *J)
    int                  offset;
 
    offset = 0;
-   nvg = js_touserdata( J, 0 + offset, NVGCONTEXT_TAG);
+   nvg    = js_touserdata( J, 0 + offset, NVGCONTEXT_TAG);
 
-   x   = js_tonumber( J, 1 + offset);
-   y   = js_tonumber( J, 2 + offset);
-   w   = js_tonumber( J, 3 + offset);
-   h   = js_tonumber( J, 4 + offset);
-   r   = js_tonumber( J, 5 + offset);
-   f   = js_tonumber( J, 6 + offset);
+   x      = js_tonumber( J, 1 + offset);
+   y      = js_tonumber( J, 2 + offset);
+   w      = js_tonumber( J, 3 + offset);
+   h      = js_tonumber( J, 4 + offset);
+   r      = js_tonumber( J, 5 + offset);
+   f      = js_tonumber( J, 6 + offset);
    color1 = js_touserdata( J, 7 + offset, NVGCOLOR_TAG);
    color2 = js_touserdata( J, 8 + offset, NVGCOLOR_TAG);
 
@@ -545,12 +545,12 @@ int   mulle_js_parse_repetition( char *s, int flags)
 //
 static void   NVGcontext_function_createPattern(js_State *J)
 {
-   struct NVGcontext    *nvg;
-   struct NVGpaint      *pointer;
-  struct mulle_js_nvgimage  *image;
-   char                 *repetition;
-   int                  flags;
-   int                  offset;
+   struct NVGcontext         *nvg;
+   struct NVGpaint           *pointer;
+   struct mulle_js_nvgimage  *image;
+   char                      *repetition;
+   int                       flags;
+   int                       offset;
 
    offset = 1;
    if( ! js_isuserdata( J, 0 + offset, NVGCONTEXT_TAG))
@@ -1586,9 +1586,10 @@ static void   NVGcontext_setter_FillStyle( struct NVGcontext *nvg, js_State *J)
 
 static void   NVGcontext_setter_Font( struct NVGcontext *nvg, js_State *J)
 {
-   char    *fontname;
-   char    *end;
-   float   fontsize;
+   char        *fontname;
+   char        *end;
+   float       fontsize;
+  // CGContext   *context;
 
    fontname = (char *) js_tostring( J, -1);
    if( ! fontname)
@@ -1610,6 +1611,12 @@ static void   NVGcontext_setter_Font( struct NVGcontext *nvg, js_State *J)
 	nvgFontSize( nvg, fontsize);
    if( *fontname)
       nvgFontFace( nvg, fontname);
+//
+// MEMO: no worky, userptr is the OpenGL context, we'd need another userdata
+//       pointer in there. 
+//   
+//      context = nvgInternalParams( nvg)->userptr;
+//      [context useFontWithNameUTF8String:fontName];
 }
 
 

@@ -17,7 +17,7 @@
    if( ! [super drawInContext:context])
       return( NO);
 
-   nvg     = CGContextGetNVGContext( context);
+   nvg    = CGContextGetNVGContext( context);
    // clip javascript drawing
    canvas = [self canvas];
 
@@ -25,7 +25,7 @@
    {
       [context fontWithNameUTF8String:"sans"];   // make this font available for JS
                                               // for "free"
-      js = [MulleJS object];
+      js = [MulleJS instance];
       [js setObject:self
              forKey:@"CALayer"];
       [js setObject:context
@@ -45,12 +45,11 @@
 @end
 
 
-
 static void   setupSceneInView( UIView *contentPlane)
 {
-   UIView   *view;
-   CGRect   frame;
-   JSLayer  *layer;
+   UIView    *view;
+   CGRect    frame;
+   JSLayer   *layer;
 
    frame = [contentPlane contentRect];
    frame = UIEdgeInsetsInsetRect( frame, UIEdgeInsetsMake( 10, 10, 10, 10));
@@ -80,4 +79,3 @@ int   main( int argc, char *argv[])
    }
    return( [app runApp]);
 }
-

@@ -144,7 +144,9 @@ static void   MulleJS_objectForKey(js_State *J)
       case _C_ULNG_LNG  :
       case _C_FLT       :
       case _C_DBL       :
+#ifdef _C_LNG_DBL
       case _C_LNG_DBL   :
+#endif
          js_pushnumber( J, [value doubleValue]);
          return;
       }

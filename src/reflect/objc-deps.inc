@@ -1,0 +1,10 @@
+      { @selector( MulleObjCDeps), @selector( MulleCA) },      // 47a9beb6;MulleObjCDeps;3422b8ab;MulleCA
+      { @selector( MulleObjCDeps), @selector( MulleCG) },      // 47a9beb6;MulleObjCDeps;d422218a;MulleCG
+      { @selector( MulleObjCDeps), @selector( MulleFoundationBase) },      // 47a9beb6;MulleObjCDeps;efab19ea;MulleFoundationBase
+      { @selector( MulleObjCDeps), @selector( MulleGraphics) },      // 47a9beb6;MulleObjCDeps;d36c3031;MulleGraphics
+      { @selector( MulleObjCDeps), @selector( MulleJS) },      // 47a9beb6;MulleObjCDeps;1537185b;MulleJS
+      { @selector( MulleObjCDeps), @selector( MulleUIBase) },      // 47a9beb6;MulleObjCDeps;3ebba954;MulleUIBase
+      { @selector( MulleJS), @selector( Canvas) },      // 1537185b;MulleJS;2585091b;Canvas
+      { @selector( MulleJS), @selector( Layout) },      // 1537185b;MulleJS;788421ff;Layout
+      { @selector( MulleJS), @selector( Math) },      // 1537185b;MulleJS;569c3af5;Math
+      { @selector( MulleJS), @selector( MulleUI) },      // 1537185b;MulleJS;f158390f;MulleUI

@@ -4,11 +4,29 @@
 
 
 @interface JSLayer : CGGraphicsLayer
+
+@property( assign) char  *javaScriptFileUTF8String;
+
 @end
 
 
 
 @implementation JSLayer
+
+- (void) dealloc
+{
+   MulleObjCObjectSetDuplicatedUTF8String( self, &_javaScriptFileUTF8String, NULL);
+   [super dealloc];
+}
+
+
+// fontNameUTF8String ?
+- (void) setJavaScriptFileUTF8String:(char *) s
+{
+   MulleObjCObjectSetDuplicatedUTF8String( self, &_javaScriptFileUTF8String, s);
+}
+
+
 
 - (BOOL) drawInContext:(CGContext *) context
 {
@@ -20,16 +38,19 @@
    if( ! [super drawInContext:context])
       return( NO);
 
+   if( ! _javaScriptFileUTF8String)
+      return( YES);
+
    nvg = CGContextGetNVGContext( context);
    // clip javascript drawing
    @autoreleasepool
    {
-      js = [MulleJS object];
+      js = [MulleJS instance];
       [js setObject:[NSValue valueWithPointer:nvg]
              forKey:@"nvgContext"];
       [js setObject:context
              forKey:@"CGContext"];
-      [js runScriptFileUTF8String:"rounded-rectangles.js"];
+      [js runScriptFileUTF8String:_javaScriptFileUTF8String];
    }
    return( YES);
 }
@@ -51,9 +72,17 @@
 @end
 
 
-static void   setupSceneInView( UIView *contentView)
+@interface JSView( JSLayerForward)
+
+@property( assign) char  *javaScriptFileUTF8String;
+
+@end
+
+
+
+static void   setupSceneInView( UIView *contentView, char * script)
 {
-   UIView   *view;
+   JSView   *view;
    CGRect   frame;
    JSLayer  *layer;
 
@@ -61,10 +90,9 @@ static void   setupSceneInView( UIView *contentView)
    frame = UIEdgeInsetsInsetRect( frame, UIEdgeInsetsMake( 10, 10, 10, 10));
 
    view  = [JSView viewWithFrame:frame];
+   [view setJavaScriptFileUTF8String:script];
    [view setBackgroundColor:CGColorMakeWithRGBA( 1.0, 1.0, 1.0, 1.0)];
    [contentView addSubview:view];
-
-   [[view window] addToLayoutDelegates:view];  // now window is available after being added to contentView
 }
 
 
@@ -73,11 +101,15 @@ int   main( int argc, char *argv[])
    UIWindow        *window;
    UIApplication   *app;
    NSUInteger      styleMask;
+   char            *script = "rounded-rectangles.js";
+
+   if( argc == 2)
+      script = argv[ 1];
 
    app = [UIApplication sharedInstance];
    {
       styleMask = UIWindowStyleMaskDefault;
-      styleMask = UIWindowsStyleMaskBySetting( styleMask, UIWindowStyleMousePolling, YES);
+      styleMask = UIWindowStyleMaskBySetting( styleMask, UIWindowStyleMousePolling, YES);
 
       window = [UIWindow windowWithFrame:CGRectMake( 0.0, 0.0, 800.0, 600.0)
                          titleUTF8String:"Demo"
@@ -86,8 +118,8 @@ int   main( int argc, char *argv[])
 
       [window setBackgroundColor:CGColorMakeWithRGBA( 0.33, 0.33, 0.33, 1.0)];
 
-      setupSceneInView( [window contentView]);
-      [window setFrameRateHz:60.0];
+      setupSceneInView( [window contentView], script);
+      // [window setFrameRateHz:60.0];
       [app addWindow:window];
    }
    return( [app runApp]);

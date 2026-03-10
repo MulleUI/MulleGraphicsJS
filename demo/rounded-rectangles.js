@@ -1,6 +1,8 @@
 var vg=$('nvgContext');
 var context=$('CGContext');
 
+
+
 /**
  * Converts a 4x2 bytemap to a Unicode Braille character
  * @param {Array<Array<number>>} map - 4x2 array representing Braille dots
@@ -77,6 +79,15 @@ function init4x2Bytemap(map, i) {
   }
 }
 
+function unicodeToHex(str) {
+  var hex = '';
+  for (var i = 0; i < str.length; i++) {
+    // Get the UTF-16 code unit and pad to 4 digits
+    hex += ('000' + str.charCodeAt(i).toString(16)).slice(-4);
+  }
+  return hex;
+}
+
 /**
  * Animate a 4x2 bytemap
  * @param {Array<Array<number>>} map - 4x2 array to animate
@@ -95,7 +106,7 @@ function animate4x2Bytemap(map, i)
   map[current.y][current.x] ^= 0x1;
 }
 
-var frame = [context numberOfFrames];
+var frame = [context numberOfFrames] / 8;
 var map = [
     [0, 0],
     [0, 0],
@@ -107,6 +118,14 @@ for( var i = frame & ~0x7; i <= frame; i++)
 var unicode = brailleUnicodeFrom4x2Bytemap(map);
 // unfortunately doesn't do braille
 var braille = String.fromCharCode(unicode);
+
+// some debug output to see mouse coordinates
+[context useFontWithNameUTF8String:"symbols2"]
+nvgFontFace( vg, "symbols2")
+nvgTextColor( vg, CGColorMakeWithUTF8String('black'), CGColorMakeWithUTF8String('white'));
+nvgFontSize( vg, 32);
+nvgText( vg, 100, 100, braille + ' 0x' + unicode.toString(16), NULL);
+
 
 var rotators = [ ".", "o", "O", "o" ];
 
@@ -125,7 +144,7 @@ nvgFontSize( vg, 14);
 nvgText( vg, 10, 16, braille + ' ' + cx.toString() + ',' + cy.toString(), NULL);
 
 
-var colors = ['red', 'black', 'blue', 'green'];
+var colors = ['purple', 'yellow', 'orange', 'papaya'];
 var n = 25;
 
 for(var i = 0; i < n; i++)

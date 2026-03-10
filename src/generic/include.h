@@ -28,10 +28,19 @@
  */
 
 #include "_MulleGraphicsJS-include.h"
-#ifndef MULLE_GRAPHICS_JS_EXTERN_GLOBAL
-# define MULLE_GRAPHICS_JS_EXTERN_GLOBAL MULLE_C_EXTERN_GLOBAL
-#endif
 
+
+#ifdef MULLE_GRAPHICS_JS_BUILD
+# define MULLE_GRAPHICS_JS_GLOBAL        MULLE_C_GLOBAL
+# define MULLE_GRAPHICS_JS_GLOBAL_VAR    MULLE_C_GLOBAL_VAR
+#else
+# if defined( MULLE_GRAPHICS_JS_INCLUDE_DYNAMIC) || (defined( MULLE_INCLUDE_DYNAMIC) && ! defined( MULLE_GRAPHICS_JS_INCLUDE_STATIC))
+#  define MULLE_GRAPHICS_JS_GLOBAL       MULLE_C_EXTERN_GLOBAL
+# else
+#  define MULLE_GRAPHICS_JS_GLOBAL       extern
+# endif
+# define MULLE_GRAPHICS_JS_GLOBAL_VAR
+#endif
 
 /* You can add some more include statements here */
 #endif

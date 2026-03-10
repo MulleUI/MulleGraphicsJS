@@ -19,7 +19,7 @@
 //    remove #import      : `mulle-sde dependency mark MulleGraphics no-header`
 //    rename              : `mulle-sde dependency|library set MulleGraphics include whatever.h`
 //    reorder             : `mulle-sde dependency move MulleGraphics <up|down>`
-//    toggle #import      : `mulle-sde dependency mark MulleGraphics [no-]import`
+//    toggle objc         : `mulle-sde dependency mark MulleGraphics [no-]import`
 //    toggle public       : `mulle-sde dependency mark MulleGraphics [no-]public`
 //    toggle optional     : `mulle-sde dependency mark MulleGraphics [no-]require`
 //    remove for platform : `mulle-sde dependency mark MulleGraphics no-platform-<uname>`
@@ -34,7 +34,7 @@
 //    remove #import      : `mulle-sde dependency mark MulleJS no-header`
 //    rename              : `mulle-sde dependency|library set MulleJS include whatever.h`
 //    reorder             : `mulle-sde dependency move MulleJS <up|down>`
-//    toggle #import      : `mulle-sde dependency mark MulleJS [no-]import`
+//    toggle objc         : `mulle-sde dependency mark MulleJS [no-]import`
 //    toggle public       : `mulle-sde dependency mark MulleJS [no-]public`
 //    toggle optional     : `mulle-sde dependency mark MulleJS [no-]require`
 //    remove for platform : `mulle-sde dependency mark MulleJS no-platform-<uname>`

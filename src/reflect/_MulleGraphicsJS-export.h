@@ -17,7 +17,7 @@
 #import "MulleJS+Layout.h"
 #import "MulleJS+Math.h"
 #import "MulleJS+MulleUI.h"
-#import "MulleObjCLoader+MulleGraphicsJS.h"
+#import "MulleObjCDeps+MulleGraphicsJS.h"
 
 
 #endif
