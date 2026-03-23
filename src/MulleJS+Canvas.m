@@ -6,7 +6,7 @@
 #import "import-private.h"
 
 #include "mulle-js-math.h"
-#include "mulle-js-nanovg.h"
+#include "mulle-js-cgcontext.h"
 
 
 
@@ -17,7 +17,7 @@ MULLE_OBJC_DEPENDS_ON_CATEGORY( MulleJS, MulleUI);
 - (void) includeJavaScript
 {
    mulle_js_init_javascript_math( self->_state);
-   mulle_js_init_nanovg_canvas( self->_state);
+   mulle_js_init_cgcontext_canvas( self->_state);
 }
 
 @end

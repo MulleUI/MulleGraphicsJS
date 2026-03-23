@@ -16,9 +16,9 @@ src/MulleJS+Layout.m
 src/MulleJS+Math.m
 src/MulleJS+MulleUI.m
 src/mulle-js.c
+src/mulle-js-cgcontext.m
 src/mulle-js-layout.c
 src/mulle-js-math.c
-src/mulle-js-nanovg.c
 )
 
 #

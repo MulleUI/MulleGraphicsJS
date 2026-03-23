@@ -12,12 +12,10 @@
 {
    CGRect              canvas;
    MulleJS             *js;
-   struct NVGcontext   *nvg;
 
    if( ! [super drawInContext:context])
       return( NO);
 
-   nvg    = CGContextGetNVGContext( context);
    // clip javascript drawing
    canvas = [self canvas];
 
@@ -30,8 +28,8 @@
              forKey:@"CALayer"];
       [js setObject:context
              forKey:@"CGContext"];
-      [js setObject:[NSValue valueWithPointer:nvg]
-             forKey:@"nvgContext"];
+      [js setObject:[NSValue valueWithPointer:context]
+             forKey:@"cgContext"];
       [js setObject:@(canvas.size.width)
              forKey:@"width"];
       [js setObject:@(canvas.size.height)

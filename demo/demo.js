@@ -1,19 +1,19 @@
-var ctx=$('nvgContext');
+var ctx=$('cgContext');
 
 // various examples taken from
 // https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Drawing_shapes
 // and mashed together.
 
 // Quadratric curves example
-nvgBeginPath( ctx);
-nvgMoveTo( ctx, 75, 25);
-nvgQuadTo( ctx, 25, 25, 25, 62.5);
-nvgQuadTo( ctx, 25, 100, 50, 100);
-nvgQuadTo( ctx, 50, 120, 30, 125);
-nvgQuadTo( ctx, 60, 120, 65, 100);
-nvgQuadTo( ctx, 125, 100, 125, 62.5);
-nvgQuadTo( ctx, 125, 25, 75, 25);
-nvgStroke( ctx);
+ctx.beginPath();
+ctx.moveTo( 75, 25);
+ctx.quadraticCurveTo( 25, 25, 25, 62.5);
+ctx.quadraticCurveTo( 25, 100, 50, 100);
+ctx.quadraticCurveTo( 50, 120, 30, 125);
+ctx.quadraticCurveTo( 60, 120, 65, 100);
+ctx.quadraticCurveTo( 125, 100, 125, 62.5);
+ctx.quadraticCurveTo( 125, 25, 75, 25);
+ctx.stroke();
 
 ctx.translate( 200, 0);
 ctx.beginPath();

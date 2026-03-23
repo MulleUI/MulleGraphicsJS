@@ -13,9 +13,9 @@
 #define _mulle_graphics_j_s__provide_h__
 
 
+#include "mulle-js-cgcontext.h"
 #include "mulle-js-layout.h"
 #include "mulle-js-math.h"
-#include "mulle-js-nanovg.h"
 
 
 #endif

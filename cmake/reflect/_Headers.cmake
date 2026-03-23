@@ -36,8 +36,8 @@ src/generic/include-private.h
 # contents selected with patternfile ??-header--private-headers
 #
 set( PRIVATE_HEADERS
+src/mulle-js-cgcontext-private.h
 src/mulle-js-layout-private.h
-src/mulle-js-nanovg-private.h
 src/mulle-js-private.h
 )
 
@@ -69,8 +69,8 @@ src/MulleJS+Layout.h
 src/MulleJS+Math.h
 src/MulleJS+MulleUI.h
 src/MulleObjCDeps+MulleGraphicsJS.h
+src/mulle-js-cgcontext.h
 src/mulle-js-layout.h
 src/mulle-js-math.h
-src/mulle-js-nanovg.h
 )
 

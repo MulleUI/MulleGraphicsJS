@@ -31,7 +31,6 @@
 - (BOOL) drawInContext:(CGContext *) context
 {
    MulleJS             *js;
-   struct NVGcontext   *nvg;
 
    CALayerLog( "%#@", context);
 
@@ -41,13 +40,12 @@
    if( ! _javaScriptFileUTF8String)
       return( YES);
 
-   nvg = CGContextGetNVGContext( context);
    // clip javascript drawing
    @autoreleasepool
    {
       js = [MulleJS instance];
-      [js setObject:[NSValue valueWithPointer:nvg]
-             forKey:@"nvgContext"];
+      [js setObject:[NSValue valueWithPointer:context]
+             forKey:@"cgContext"];
       [js setObject:context
              forKey:@"CGContext"];
       [js runScriptFileUTF8String:_javaScriptFileUTF8String];

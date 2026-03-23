@@ -19,7 +19,7 @@
 //    remove #import      : `mulle-sde dependency mark MulleGraphicsJS no-header`
 //    rename              : `mulle-sde dependency|library set MulleGraphicsJS include whatever.h`
 //    reorder             : `mulle-sde dependency move MulleGraphicsJS <up|down>`
-//    toggle #import      : `mulle-sde dependency mark MulleGraphicsJS [no-]import`
+//    toggle objc         : `mulle-sde dependency mark MulleGraphicsJS [no-]import`
 //    toggle public       : `mulle-sde dependency mark MulleGraphicsJS [no-]public`
 //    toggle optional     : `mulle-sde dependency mark MulleGraphicsJS [no-]require`
 //    remove for platform : `mulle-sde dependency mark MulleGraphicsJS no-platform-<uname>`
@@ -34,7 +34,7 @@
 //    remove #import      : `mulle-sde dependency mark MulleUI no-header`
 //    rename              : `mulle-sde dependency|library set MulleUI include whatever.h`
 //    reorder             : `mulle-sde dependency move MulleUI <up|down>`
-//    toggle #import      : `mulle-sde dependency mark MulleUI [no-]import`
+//    toggle objc         : `mulle-sde dependency mark MulleUI [no-]import`
 //    toggle public       : `mulle-sde dependency mark MulleUI [no-]public`
 //    toggle optional     : `mulle-sde dependency mark MulleUI [no-]require`
 //    remove for platform : `mulle-sde dependency mark MulleUI no-platform-<uname>`
@@ -49,7 +49,7 @@
 //    remove #import      : `mulle-sde dependency mark MulleGFXFoundation no-header`
 //    rename              : `mulle-sde dependency|library set MulleGFXFoundation include whatever.h`
 //    reorder             : `mulle-sde dependency move MulleGFXFoundation <up|down>`
-//    toggle #import      : `mulle-sde dependency mark MulleGFXFoundation [no-]import`
+//    toggle objc         : `mulle-sde dependency mark MulleGFXFoundation [no-]import`
 //    toggle public       : `mulle-sde dependency mark MulleGFXFoundation [no-]public`
 //    toggle optional     : `mulle-sde dependency mark MulleGFXFoundation [no-]require`
 //    remove for platform : `mulle-sde dependency mark MulleGFXFoundation no-platform-<uname>`

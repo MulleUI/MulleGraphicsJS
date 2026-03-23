@@ -1,4 +1,4 @@
-var vg=$('nvgContext');
+var ctx=$('cgContext');
 var context=$('CGContext');
 
 
@@ -121,10 +121,10 @@ var braille = String.fromCharCode(unicode);
 
 // some debug output to see mouse coordinates
 [context useFontWithNameUTF8String:"symbols2"]
-nvgFontFace( vg, "symbols2")
-nvgTextColor( vg, CGColorMakeWithUTF8String('black'), CGColorMakeWithUTF8String('white'));
-nvgFontSize( vg, 32);
-nvgText( vg, 100, 100, braille + ' 0x' + unicode.toString(16), NULL);
+cgFontFace( ctx, "symbols2")
+cgTextColor( ctx, CGColorMakeWithUTF8String('black'), CGColorMakeWithUTF8String('white'));
+cgFontSize( ctx, 32);
+cgText( ctx, 100, 100, braille + ' 0x' + unicode.toString(16), NULL);
 
 
 var rotators = [ ".", "o", "O", "o" ];
@@ -138,10 +138,10 @@ var cx    = point[0];
 var cy    = point[1];
 
 // some debug output to see mouse coordinates
-nvgTextColor( vg, CGColorMakeWithUTF8String('black'), CGColorMakeWithUTF8String('white'));
-nvgFontFace( vg, "sans");
-nvgFontSize( vg, 14);
-nvgText( vg, 10, 16, braille + ' ' + cx.toString() + ',' + cy.toString(), NULL);
+cgTextColor( ctx, CGColorMakeWithUTF8String('black'), CGColorMakeWithUTF8String('white'));
+cgFontFace( ctx, "sans");
+cgFontSize( ctx, 14);
+cgText( ctx, 10, 16, braille + ' ' + cx.toString() + ',' + cy.toString(), NULL);
 
 
 var colors = ['purple', 'yellow', 'orange', 'papaya'];
@@ -149,19 +149,19 @@ var n = 25;
 
 for(var i = 0; i < n; i++)
 {
-   nvgSave( vg);
+   ctx.save();
       var scale = (1 - i / n) * 20;
 
-      nvgTranslate( vg, cx, cy);
-      nvgScale( vg, scale, scale);
+      ctx.translate( cx, cy);
+      ctx.scale( scale, scale);
 
       // rotate
-      nvgRotate( vg, (Math.sin( i) / 10) * 7);
+      ctx.rotate( (Math.sin( i) / 10) * 7);
 
-      nvgBeginPath( vg);
-      nvgRoundedRect( vg, -12.5, -12.5, 25, 25, 6);
-      nvgFillColor( vg, CGColorMakeWithUTF8String( colors[ i % 4]));
-      nvgFill( vg);
+      ctx.beginPath();
+      cgRoundedRect( ctx, -12.5, -12.5, 25, 25, 6);
+      cgFillColor( ctx, CGColorMakeWithUTF8String( colors[ i % 4]));
+      ctx.fill();
 
-   nvgRestore( vg);
+   ctx.restore();
 }

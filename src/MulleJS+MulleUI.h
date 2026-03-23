@@ -16,7 +16,7 @@
 // Currently we can push only NSValues down to JavaScript and some exceptions
 // The exceptions are hardcoded currently :(
 //
-// 'nvgContext'
+// 'cgContext'
 // 'CGContext'
 // 'background'
 // 

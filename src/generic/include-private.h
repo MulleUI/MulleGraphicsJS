@@ -44,7 +44,6 @@
 //       properly inherit, is sketchy
 
 #ifndef CG_COLOR_DEFINED
-typedef struct NVGcolor   CGColor;
 # define CG_COLOR_DEFINED
 # ifndef NO_WARN_CG_COLOR_DEFINED
 #  warning "mulle_graphics_js_include_private_h__ defines CG_COLOR_DEFINED"

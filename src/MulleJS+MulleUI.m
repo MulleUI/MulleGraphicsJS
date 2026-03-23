@@ -9,8 +9,8 @@
 
 #include "mulle-js-private.h"
 #include "mulle-js-math.h"
-#include "mulle-js-nanovg.h"
-#include "mulle-js-nanovg-private.h"
+#include "mulle-js-cgcontext.h"
+#include "mulle-js-cgcontext-private.h"
 #include <math.h>
 
 
@@ -64,7 +64,7 @@ static void   MulleJS_loadImage(js_State *J)
 
    // TODO: why do we need to push textureFlags here ?
    size = [image size];
-   mulle_js_push_NVGimage( J,
+   mulle_js_push_CGImage( J,
                            (int) [cgImage textureID],
                            size.width,
                            size.height,
@@ -78,9 +78,9 @@ static void   MulleJS_loadImage(js_State *J)
    struct js_State *J = _state;
 
    // special JS for properties
-   if( [key isEqualToString:@"nvgContext"])
+   if( [key isEqualToString:@"cgContext"])
    {
-      mulle_js_push_NVGContext( J,
+      mulle_js_push_CGContext( J,
                                 [value pointerValue],
                                 [[self objectForKey:@"width"] doubleValue],
                                 [[self objectForKey:@"height"] doubleValue]);
@@ -89,12 +89,12 @@ static void   MulleJS_loadImage(js_State *J)
 
    if( [key isEqualToString:@"background"])
    {
-      struct NVGcolor   color;
+      CGColor   color;
 
       [value getBytes:&color];
 
       // value is a NSValue of CGColor
-      mulle_js_push_NVGcolor( J, color);
+      mulle_js_push_CGColor( J, color);
       js_setglobal( J, "background");
    }
 
@@ -172,7 +172,7 @@ MULLE_OBJC_DEPENDS_ON_CATEGORY( MulleJS, Math);
    js_newcfunction(J, MulleJS_objectForKey, "$", 1);
    js_setglobal(J, "$");
 
-   mulle_js_init_nanovg_global( self->_state);
+   mulle_js_init_cgcontext_global( self->_state);
 }
 
 @end
