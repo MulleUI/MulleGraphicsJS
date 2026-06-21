@@ -25,7 +25,7 @@ export MULLE_SDE_RECRAFT_CLEAN_TARGET="gravetidy"
 #
 #
 #
-export MULLE_CRAFT_PLATFORMS="${MULLE_UNAME}:windows"
+export MULLE_CRAFT_PLATFORMS="${MULLE_UNAME}"
 
 
 #

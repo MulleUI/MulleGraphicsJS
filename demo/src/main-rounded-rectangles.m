@@ -107,7 +107,7 @@ int   main( int argc, char *argv[])
    app = [UIApplication sharedInstance];
    {
       styleMask = UIWindowStyleMaskDefault;
-      styleMask = UIWindowStyleMaskBySetting( styleMask, UIWindowStyleMousePolling, YES);
+      styleMask = UIWindowStyleMaskBySetting( styleMask, UIWindowStyleInputPolling, YES);
 
       window = [UIWindow windowWithFrame:CGRectMake( 0.0, 0.0, 800.0, 600.0)
                          titleUTF8String:"Demo"

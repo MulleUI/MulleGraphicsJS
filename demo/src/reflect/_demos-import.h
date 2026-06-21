@@ -12,6 +12,21 @@
  */
 
 // To remove the following dependency (headers and library) completely:
+//   `mulle-sde dependency remove MulleUIOS`
+// (Use 7BAEAD0D-4CF0-465A-868C-610E926BB795 instead of MulleUIOS, if there are duplicate entries)
+//
+// You can tweak the following #import with these commands:
+//    remove #import      : `mulle-sde dependency mark MulleUIOS no-header`
+//    rename              : `mulle-sde dependency|library set MulleUIOS include whatever.h`
+//    reorder             : `mulle-sde dependency move MulleUIOS <up|down>`
+//    toggle objc         : `mulle-sde dependency mark MulleUIOS [no-]import`
+//    toggle public       : `mulle-sde dependency mark MulleUIOS [no-]public`
+//    toggle optional     : `mulle-sde dependency mark MulleUIOS [no-]require`
+//    remove for platform : `mulle-sde dependency mark MulleUIOS no-platform-<uname>`
+//        (use `mulle-sourcetree-to-c --unames` to list known values)
+#import <MulleUIOS/MulleUIOS.h>   // MulleUIOS
+
+// To remove the following dependency (headers and library) completely:
 //   `mulle-sde dependency remove MulleGraphicsJS`
 // (Use 1D123AC8-33B7-4407-B95C-F3149408D6AF instead of MulleGraphicsJS, if there are duplicate entries)
 //
@@ -25,21 +40,6 @@
 //    remove for platform : `mulle-sde dependency mark MulleGraphicsJS no-platform-<uname>`
 //        (use `mulle-sourcetree-to-c --unames` to list known values)
 #import <MulleGraphicsJS/MulleGraphicsJS.h>   // MulleGraphicsJS
-
-// To remove the following dependency (headers and library) completely:
-//   `mulle-sde dependency remove MulleUI`
-// (Use 11F5101F-02F7-4474-BBAE-75AAD07E78B3 instead of MulleUI, if there are duplicate entries)
-//
-// You can tweak the following #import with these commands:
-//    remove #import      : `mulle-sde dependency mark MulleUI no-header`
-//    rename              : `mulle-sde dependency|library set MulleUI include whatever.h`
-//    reorder             : `mulle-sde dependency move MulleUI <up|down>`
-//    toggle objc         : `mulle-sde dependency mark MulleUI [no-]import`
-//    toggle public       : `mulle-sde dependency mark MulleUI [no-]public`
-//    toggle optional     : `mulle-sde dependency mark MulleUI [no-]require`
-//    remove for platform : `mulle-sde dependency mark MulleUI no-platform-<uname>`
-//        (use `mulle-sourcetree-to-c --unames` to list known values)
-#import <MulleUI/MulleUI.h>   // MulleUI
 
 // To remove the following dependency (headers and library) completely:
 //   `mulle-sde dependency remove MulleGFXFoundation`

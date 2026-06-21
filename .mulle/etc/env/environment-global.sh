@@ -13,7 +13,7 @@ export PREFERRED_STARTUP_LIBRARY="MulleObjCStandardFoundation-startup"
 #
 #
 #
-export MULLE_CRAFT_PLATFORMS="${MULLE_UNAME}:windows"
+export MULLE_CRAFT_PLATFORMS="${MULLE_UNAME}"
 
 
 #
