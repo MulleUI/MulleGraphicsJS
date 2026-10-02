@@ -1,12 +1,29 @@
 # MulleGraphicsJS
 
+Part of [MulleUI](https://github.com/MulleUI) — UIKit-shaped modular GUI libraries for mulle-objc.
+
+#### 🌟 MulleGraphicsJS javascript support
+
+
+# MulleGraphicsJS
+
 #### 🌟 MulleGraphicsJS javascript support
 
 Do HTML5 canvas like drawing on MulleGraphics with Javascript.
 
-
 MulleJS builds on the MulleObjCStandardFoundation, so basic classes like
 NSString and NSArray are available.
+
+
+
+
+| Release Version                                       | Release Notes  | AI Documentation
+|-------------------------------------------------------|----------------|---------------
+| ![Mulle kybernetiK tag](https://img.shields.io/github/tag/MulleUI/MulleGraphicsJS.svg) [![Build Status](https://github.com/MulleUI/MulleGraphicsJS/workflows/CI/badge.svg)](//github.com/MulleUI/MulleGraphicsJS/actions) | [RELEASENOTES](RELEASENOTES.md) | [DeepWiki for MulleGraphicsJS](https://deepwiki.com/MulleUI/MulleGraphicsJS)
+
+
+
+
 
 
 ### You are here
@@ -15,47 +32,65 @@ NSString and NSArray are available.
 
 
 
+
+
 ## Add
 
 Use [mulle-sde](//github.com/mulle-sde) to add MulleGraphicsJS to your project:
 
-``` console
-mulle-sde dependency add --c --github MulleUI MulleGraphicsJS
+``` sh
+mulle-sde add github:MulleUI/MulleGraphicsJS
 ```
+
+To only add the sources of MulleGraphicsJS with dependency
+sources use [clib](https://github.com/clibs/clib):
+
+
+``` sh
+clib install --out src/MulleUI MulleUI/MulleGraphicsJS
+```
+
+Add `-isystem src/MulleUI` to your `CFLAGS` and compile all the sources that were downloaded with your project.
+
 
 ## Install
 
-### mulle-sde
+Use [mulle-sde](//github.com/mulle-sde) to build and install MulleGraphicsJS and all dependencies:
 
-Use [mulle-sde](//github.com/mulle-sde) to build and install MulleGraphicsJS
-and all its dependencies:
-
-```
+``` sh
 mulle-sde install --prefix /usr/local \
    https://github.com/MulleUI/MulleGraphicsJS/archive/latest.tar.gz
 ```
 
-### Manual Installation
-
+### Legacy Installation
 
 Install the requirements:
 
-Requirements                                      | Description
---------------------------------------------------|-----------------------
-[some-requirement](//github.com/some/requirement) | Some requirement
+| Requirements                                 | Description
+|----------------------------------------------|-----------------------
+| [MulleGraphics](https://github.com/MulleUI/MulleGraphics)             | Part of [MulleUI](https://github.com/MulleUI) — UIKit-shaped modular GUI libraries for mulle-objc.
+| [MulleJS](https://github.com/MulleUI/MulleJS)             | 🔰 MulleJS is a JavaScript interpreter for Objective-C
+| [mulle-objc-list](https://github.com/mulle-objc/mulle-objc-list)             | 📒 Lists mulle-objc runtime information contained in executables.
 
-Install into `/usr/local`:
+Download the latest [tar](https://github.com/MulleUI/MulleGraphicsJS/archive/refs/tags/latest.tar.gz) or [zip](https://github.com/MulleUI/MulleGraphicsJS/archive/refs/tags/latest.zip) archive and unpack it.
+
+Install **MulleGraphicsJS** into `/usr/local` with [cmake](https://cmake.org):
 
 ``` sh
-cmake -B build \
-      -DCMAKE_INSTALL_PREFIX=/usr/local \
-      -DCMAKE_PREFIX_PATH=/usr/local \
+PREFIX_DIR="/usr/local"
+cmake -B build                               \
+      -DMULLE_SDK_PATH="${PREFIX_DIR}"       \
+      -DCMAKE_INSTALL_PREFIX="${PREFIX_DIR}" \
+      -DCMAKE_PREFIX_PATH="${PREFIX_DIR}"    \
       -DCMAKE_BUILD_TYPE=Release &&
 cmake --build build --config Release &&
 cmake --install build --config Release
 ```
 
-### Steal
 
-Read [STEAL.md](//github.com/mulle-c11/dox/STEAL.md) on how to steal the
-source code and incorporate it in your own projects.
+## Author
+
+[Nat!](https://mulle-kybernetik.com/weblog) for Mulle kybernetiK  
+
+
+

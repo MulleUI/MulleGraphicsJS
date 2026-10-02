@@ -12,6 +12,21 @@
  */
 
 // To remove the following dependency (headers and library) completely:
+//   `mulle-sde dependency remove MulleObjCTimeFoundation`
+// (Use F2FD6CDE-823F-4AAC-A1DD-883149E456B4 instead of MulleObjCTimeFoundation, if there are duplicate entries)
+//
+// You can tweak the following #import with these commands:
+//    remove #import      : `mulle-sde dependency mark MulleObjCTimeFoundation no-header`
+//    rename              : `mulle-sde dependency|library set MulleObjCTimeFoundation include whatever.h`
+//    reorder             : `mulle-sde dependency move MulleObjCTimeFoundation <up|down>`
+//    toggle objc         : `mulle-sde dependency mark MulleObjCTimeFoundation [no-]import`
+//    toggle public       : `mulle-sde dependency mark MulleObjCTimeFoundation [no-]public`
+//    toggle optional     : `mulle-sde dependency mark MulleObjCTimeFoundation [no-]require`
+//    remove for platform : `mulle-sde dependency mark MulleObjCTimeFoundation no-platform-<uname>`
+//        (use `mulle-sourcetree-to-c --unames` to list known values)
+#import <MulleObjCTimeFoundation/MulleObjCTimeFoundation.h>   // MulleObjCTimeFoundation
+
+// To remove the following dependency (headers and library) completely:
 //   `mulle-sde dependency remove MulleUIOS`
 // (Use 7BAEAD0D-4CF0-465A-868C-610E926BB795 instead of MulleUIOS, if there are duplicate entries)
 //
