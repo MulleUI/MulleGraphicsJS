@@ -43,100 +43,37 @@
 #include <math.h>
 
 
-#define CGPOINT_TAG   "CGPoint"
-//#define CGSIZE_TAG    "CGSize"
-//#define CGRECT_TAG    "CGRect"
-//#define CGVECTOR_TAG  "CGVector"
-
-
 /*
  * CGPoint
+ *
+ * A point is a host object of the canvas's "void *" class with its two
+ * components as properties. It used to be malloc'd userdata with a finalizer,
+ * which the engine no longer offers a hook for -- and it does not need to: two
+ * numbers in an object are collected with the object.
  */
-static void   mulle_js_CGPoint_free( js_State *J, void *data)
+JSValue   mulle_js_push_CGPoint( JSContext *ctx, CGPoint point)
 {
-   mulle_free( data);
+   JSGCRef   object_ref;
+   JSValue   object;
+
+   JS_AddGCRef( ctx, &object_ref);
+
+   object_ref.val = mulle_js_new_tagged_object( ctx, MULLE_JS_CANVAS_TAG_POINT);
+   if( ! JS_IsException( object_ref.val))
+   {
+      mulle_js_set_number_property( ctx, object_ref.val, "x", point.x);
+      mulle_js_set_number_property( ctx, object_ref.val, "y", point.y);
+   }
+
+   object = object_ref.val;
+   JS_DeleteGCRef( ctx, &object_ref);
+   return( object);
 }
 
 
-void   mulle_js_push_CGPoint( js_State *J, CGPoint point)
+void  mulle_js_init_layout( JSContext *ctx)
 {
-   struct CGPoint   *p;
-
-   p  = mulle_malloc( sizeof( struct CGPoint));
-   *p = point;
-
-   js_getregistry(J, MULLE_JS_CGPOINT_TAG);
-   js_getproperty(J, -1, "prototype");
-   js_newuserdatax(J,
-                   MULLE_JS_CGPOINT_TAG,
-                   p,
-                   0,
-                   0,
-                   0,
-                   mulle_js_CGPoint_free);
-}
-
-//static struct mulle_js_function_table  CGPoint_function_table[] =
-//{
-//   mulle_js_define( CGPoint_prototype_x, 0),
-//   mulle_js_define( CGPoint_prototype_y, 0),
-//   { NULL, 0 }
-//};
-//
-
-static void   mulle_js_init_CGPoint( js_State *J)
-{
-// create a new property object
-   js_getglobal(J, "Object");
-   js_getproperty(J, -1, "prototype");
-   js_newobject(J);
-
-//   {
-//      struct mulle_js_function_table   *p;
-//
-//      for( p = CGPoint_function_table; p->name; ++p)
-//      {
-//         s = strrchr( p->name, '_');
-//         assert( s);
-//         ++s;
-//
-//         js_newcfunction( J, p->f, p->name, p->n_args);
-//         js_defproperty( J, -2, s, JS_DONTENUM);
-//      }
-//   }
-   // our object ( now on the stack)
-
-  	js_newcconstructor(J, 0, 0, MULLE_JS_CGPOINT_TAG, 0);
-   js_setregistry( J, MULLE_JS_CGPOINT_TAG);
-}
-
-//
-//#define layout_constant_make( def)  { #def, def }
-//
-//static struct
-//{
-//   char  *name;
-//   int   value;
-//} layout_constants[] =
-//{
-//};
-//
-//
-//#define layout_global_function_make( f, name, n)  { (js_CFunction) f, name, n }
-//
-//static struct
-//{
-//   js_CFunction  f;
-//   char          *name;
-//   int            n_args;
-//} layout_global_functions[] =
-//{
-//};
-//
-//
-
-
-void  mulle_js_init_layout( void *J)
-{
-   mulle_js_init_CGPoint( J);
+   // the point prototype exists so that the first point does not have to make
+   // it, and so that a script can hang something off it
+   mulle_js_prototype_for_tag( ctx, MULLE_JS_CANVAS_TAG_POINT);
 }

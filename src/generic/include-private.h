@@ -65,7 +65,15 @@
 #include "_MulleGraphicsJS-include-private.h"
 
 /* You can add some more include statements here */
-#include <mujs.h>
+/*
+ * The engine. MulleJS wrapped mujs once; it wraps mquickjs now, and the canvas
+ * is written against that: values instead of a stack, and the two user classes
+ * MulleJS's standard library declares for host pointers and Objective-C
+ * objects, whose ids are in the "...-private.h" next to it.
+ */
+#include <mquickjs.h>
+#include <MulleJS/mulle_js_stdlib_ids-private.h>
+
 #include <mulle-layout/mulle-layout.h>
 #include <mulle-allocator/mulle-allocator.h>
 

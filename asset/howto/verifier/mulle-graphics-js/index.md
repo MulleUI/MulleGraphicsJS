@@ -46,4 +46,5 @@ mulle-sde code search CALayerLog
 
 - Name the failing bridge family: host seeding, canvas bridge, native-object bridge, or math/layout helper.
 - Include the exact key or call that failed: `cgContext`, `CGContext`, `$`, `loadImage`, `createPattern`, `measureText`, `clearRect`, `[context mouseLocation]`, or `[context numberOfFrames]`.
-- Call out the known local limitations instead of treating them as user mistakes: `clearRect()` is marked `needs fixing`, `measureText()` currently returns only `width`, image patterns require matching repeat flags and power-of-two textures, and `textBaseline`, shadow properties, `getImageData`, `putImageData`, `strokeText`, and `toDataURL` are TODO or absent.
+- Call out the known local limitations instead of treating them as user mistakes: `clearRect()` is marked `needs fixing`, `measureText()` currently returns only `width`, image patterns require matching repeat flags and power-of-two textures, and `textBaseline`, shadow properties, `putImageData`, `strokeText`, and `toDataURL` are TODO or absent.
+- `getImageData()` is available and returns straight RGBA bytes, so a test can assert on the rendered pixels instead of only on `print` output. `undefined` means the backend has no framebuffer readback or the rect is outside the canvas; treat that as inconclusive, not as black.

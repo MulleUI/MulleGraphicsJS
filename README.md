@@ -9,7 +9,11 @@ Part of [MulleUI](https://github.com/MulleUI) — UIKit-shaped modular GUI libra
 
 #### 🌟 MulleGraphicsJS javascript support
 
-Do HTML5 canvas like drawing on MulleGraphics with Javascript.
+Generic JavaScript helpers for MulleGraphics: the `MulleJS(Math)` and
+`MulleJS(Layout)` categories and the small engine-facing utility layer.
+
+The Canvas 2D bridge now lives in
+[MulleGraphicsCanvasJS](https://github.com/MulleUI/MulleGraphicsCanvasJS).
 
 MulleJS builds on the MulleObjCStandardFoundation, so basic classes like
 NSString and NSArray are available.

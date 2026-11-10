@@ -41,9 +41,26 @@
 
 @implementation MulleJS ( Math)
 
+//
+// Layout first. Every category in this library implements includeJavaScript, so
+// each one overrides the one before it, and mulle-objc only allows that when
+// the later category says which earlier one it overrides -- otherwise the load
+// order is unspecified, it calls the universe inconsistent and the program
+// stops with "Not all classes have been loaded by the runtime". This line is
+// that statement; it also puts Layout at the base of the chain, which is where
+// it belongs, since the other categories add to what it installs.
+//
+MULLE_OBJC_DEPENDS_ON_CATEGORY( MulleJS, Layout);
+
 - (void) includeJavaScript
 {
    mulle_js_init_c_math( self->_state);
+}
+
+
++ (void) setRandomSeed:(unsigned long long) seed
+{
+   mulle_js_set_random_seed( seed);
 }
 
 @end

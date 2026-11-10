@@ -44,140 +44,212 @@
 #include <string.h>
 #include <stdlib.h>
 #include <assert.h>
+#include <stdint.h>
+#include <time.h>
 
 
 /*
  * Math
+ *
+ * mquickjs's standard library has a Math of its own, but not all of it: the
+ * functions here are added to whatever Math is there, which fills the gaps
+ * (hypot, cbrt, the inverse hyperbolics, log1p, expm1, ...) and leaves the ones
+ * the engine has with two implementations that agree.
  */
-#define define_math_function_1( functionname)                \
-static void   Math_prototype_ ## functionname(js_State *J)   \
-{                                                            \
-   double   value;                                           \
-   double   result;                                          \
-                                                             \
-   value  = js_tonumber( J, 1);                              \
-   result = functionname( value);                            \
-                                                             \
-   js_pushnumber( J, result);                                \
+#define define_math_function_1( functionname)                        \
+static JSValue   Math_prototype_ ## functionname( JSContext *ctx,    \
+                                                  JSValue *this_val, \
+                                                  int argc,          \
+                                                  JSValue *argv)     \
+{                                                                    \
+   double   value;                                                   \
+   double   result;                                                  \
+                                                                     \
+   value  = mulle_js_number_argument( ctx, argc, argv, 0);            \
+   result = functionname( value);                                    \
+                                                                     \
+   return( JS_NewFloat64( ctx, result));                             \
 }
 
 
-static void   Math_prototype_abs(js_State *J)
+static JSValue   Math_prototype_abs( JSContext *ctx, JSValue *this_val, int argc, JSValue *argv)
 {
    double   value;
    double   result;
 
-   value  = js_tonumber( J, 1);
-   result = (double) fabs(value);
+   value  = mulle_js_number_argument( ctx, argc, argv, 0);
+   result = (double) fabs( value);
 
-   js_pushnumber( J, result);
+   return( JS_NewFloat64( ctx, result));
 }
 
 
-static void   Math_prototype_fround(js_State *J)
+static JSValue   Math_prototype_fround( JSContext *ctx, JSValue *this_val, int argc, JSValue *argv)
 {
    double   value;
    double   result;
 
-   value  = js_tonumber( J, 1);
+   value  = mulle_js_number_argument( ctx, argc, argv, 0);
    result = (float) value;
 
-   js_pushnumber( J, result);
+   return( JS_NewFloat64( ctx, result));
 }
 
 
-static void   Math_prototype_random(js_State *J)
+/*
+ * Math.random runs a generator of its own instead of rand(), so that a seed
+ * can be pinned and the sequence is the same on every platform. xorshift64*
+ * is plenty for demo variety and much easier to reproduce than whatever the
+ * C library of the day does behind rand().
+ */
+static unsigned long long   randomState;
+static int                  randomStateIsSeeded;
+
+
+// xorshift can never leave 0, so a 0 seed stands in for this instead of being
+// rejected: --seed 0 is then a seed like any other.
+#define RANDOM_ZERO_SEED  0x9E3779B97F4A7C15ULL
+
+
+void   mulle_js_set_random_seed( unsigned long long seed)
+{
+   randomState         = seed ? seed : RANDOM_ZERO_SEED;
+   randomStateIsSeeded = 1;
+}
+
+
+//
+// Wall clock mixed with an address, so that two runs that were never seeded
+// still differ. Without this, an unseeded run would repeat the sequence of
+// the run before it, because the seed is a constant at startup.
+//
+static unsigned long long   defaultRandomSeed( void)
+{
+   struct timespec   ts;
+
+   clock_gettime( CLOCK_REALTIME, &ts);
+   return( (unsigned long long) ts.tv_sec * 1000000007ULL ^
+           (unsigned long long) ts.tv_nsec ^
+           (unsigned long long) (uintptr_t) &randomState);
+}
+
+
+static unsigned long long   nextRandom( void)
+{
+   unsigned long long   x;
+
+   if( ! randomStateIsSeeded)
+      mulle_js_set_random_seed( defaultRandomSeed());
+
+   x  = randomState;
+   x ^= x >> 12;
+   x ^= x << 25;
+   x ^= x >> 27;
+   randomState = x;
+
+   return( x * 0x2545F4914F6CDD1DULL);
+}
+
+
+//
+// The top 53 bits are exactly the mantissa of a double, so the result is
+// uniform in [0, 1) and, unlike a division by RAND_MAX + 1, can never be 1.
+//
+static JSValue   Math_prototype_random( JSContext *ctx, JSValue *this_val, int argc, JSValue *argv)
 {
    double   result;
 
-   result = (double) rand() / ((double) RAND_MAX + 1);
+   result = (double) (nextRandom() >> 11) * (1.0 / 9007199254740992.0);
 
-   js_pushnumber( J, result);
+   return( JS_NewFloat64( ctx, result));
 }
 
 
-static void   Math_prototype_sign(js_State *J)
+static JSValue   Math_prototype_sign( JSContext *ctx, JSValue *this_val, int argc, JSValue *argv)
 {
    double   value;
    double   result;
 
-   value  = js_tonumber( J, 1);
+   value  = mulle_js_number_argument( ctx, argc, argv, 0);
    result = (value < 0.0)
                   ? -1.0
                   : (value > 0.0) ? 1.0 : 0.0;
 
-   js_pushnumber( J, result);
+   return( JS_NewFloat64( ctx, result));
 }
 
 
-static void   Math_prototype_clz32(js_State *J)
+static JSValue   Math_prototype_clz32( JSContext *ctx, JSValue *this_val, int argc, JSValue *argv)
 {
    double   result;
 
 #if __has_builtin(__builtin_clz)
-   result = __builtin_clz( js_toint32( J, 1));
+   result = __builtin_clz( mulle_js_int_argument( ctx, argc, argv, 0));
 #else
    abort();
 #endif
 
-   js_pushnumber( J, result);
+   return( JS_NewFloat64( ctx, result));
 }
 
 
 
-#define define_math_function_2( functionname)                \
-static void   Math_prototype_ ## functionname( js_State *J)  \
-{                                                            \
-   double   x;                                               \
-   double   y;                                               \
-   double   result;                                          \
-                                                             \
-   x      = js_tonumber( J, 1);                              \
-   y      = js_tonumber( J, 2);                              \
-   result = functionname( x, y);                             \
-                                                             \
-   js_pushnumber( J, result);                                \
+#define define_math_function_2( functionname)                        \
+static JSValue   Math_prototype_ ## functionname( JSContext *ctx,    \
+                                                  JSValue *this_val, \
+                                                  int argc,          \
+                                                  JSValue *argv)     \
+{                                                                    \
+   double   x;                                                       \
+   double   y;                                                       \
+   double   result;                                                  \
+                                                                     \
+   x      = mulle_js_number_argument( ctx, argc, argv, 0);            \
+   y      = mulle_js_number_argument( ctx, argc, argv, 1);            \
+   result = functionname( x, y);                                     \
+                                                                     \
+   return( JS_NewFloat64( ctx, result));                             \
 }
 
-static void   Math_prototype_imul(js_State *J)
+static JSValue   Math_prototype_imul( JSContext *ctx, JSValue *this_val, int argc, JSValue *argv)
 {
    int32_t  x;
    int32_t  y;
    double   result;
 
-   x      = js_toint32( J, 1);
-   y      = js_toint32( J, 2);
+   x      = mulle_js_int_argument( ctx, argc, argv, 0);
+   y      = mulle_js_int_argument( ctx, argc, argv, 1);
    result = x * y;
 
-   js_pushnumber( J, result);
+   return( JS_NewFloat64( ctx, result));
 }
 
 
-static void   Math_prototype_max(js_State *J)
+static JSValue   Math_prototype_max( JSContext *ctx, JSValue *this_val, int argc, JSValue *argv)
 {
    double  x;
    double  y;
    double  result;
 
-   x      = js_tonumber( J, 1);
-   y      = js_tonumber( J, 2);
+   x      = mulle_js_number_argument( ctx, argc, argv, 0);
+   y      = mulle_js_number_argument( ctx, argc, argv, 1);
    result = x > y ? x : y;
 
-   js_pushnumber( J, result);
+   return( JS_NewFloat64( ctx, result));
 }
 
 
-static void   Math_prototype_min(js_State *J)
+static JSValue   Math_prototype_min( JSContext *ctx, JSValue *this_val, int argc, JSValue *argv)
 {
    double   x;
    double   y;
    double   result;
 
-   x      = js_tonumber( J, 1);
-   y      = js_tonumber( J, 2);
+   x      = mulle_js_number_argument( ctx, argc, argv, 0);
+   y      = mulle_js_number_argument( ctx, argc, argv, 1);
    result = x < y ? x : y;
 
-   js_pushnumber( J, result);
+   return( JS_NewFloat64( ctx, result));
 }
 
 
@@ -251,83 +323,76 @@ static struct mulle_js_function_table  Math_function_table[] =
 };
 
 
-static void  def_property_constant( js_State *J, char *name, double value)
+/*
+ * The Math object, which the standard library already made. Created only if
+ * some other standard library did not, so that this unit does not depend on
+ * which one MulleJS was built with.
+ */
+static JSValue   mulle_js_math_object( JSContext *ctx)
 {
-   js_newnumber( J, value);
-   js_defproperty( J, -2, name, JS_DONTENUM|JS_READONLY);
-}
+   JSGCRef   math_ref;
 
+   JS_AddGCRef( ctx, &math_ref);
 
-static void  def_global_constant( js_State *J, char *name, double value)
-{
-   js_newnumber( J, value);
-   js_setglobal( J, name);
-}
-
-
-
-void  mulle_js_init_javascript_math( void *J)
-{
-   char   *s;
-
-   js_getglobal(J, "Object");
-   js_getproperty(J, -1, "prototype");
-   js_newobject( J);
-
+   math_ref.val = mulle_js_lookup_global( ctx, "Math");
+   if( JS_GetClassID( ctx, math_ref.val) < 0)
    {
-      struct mulle_js_function_table   *p;
-
-
-      for( p = Math_function_table; p->name; ++p)
-      {
-         s = strrchr( p->name, '_');
-         assert( s);
-         ++s;
-
-         js_newcfunction(J, p->f, p->name, p->n_args);
-         js_defproperty(J, -2, s, JS_DONTENUM);
-      }
+      math_ref.val = JS_NewObject( ctx);
+      if( ! JS_IsException( math_ref.val))
+         JS_SetPropertyStr( ctx, JS_GetGlobalObject( ctx), "Math", math_ref.val);
    }
 
-   def_property_constant( J, "E", M_E);
-   def_property_constant( J, "LN10", M_LN10);
-   def_property_constant( J, "LN2", M_LN2);
-   def_property_constant( J, "LOG10E", M_LOG10E);
-   def_property_constant( J, "PI", M_PI);
-   def_property_constant( J, "SQRT1_2", M_SQRT1_2);
-   def_property_constant( J, "SQRT_2", M_SQRT2);
+   {
+      JSValue   math;
 
-   js_setglobal( J, "Math");
+      math = math_ref.val;
+      JS_DeleteGCRef( ctx, &math_ref);
+      return( math);
+   }
 }
 
 
-void  mulle_js_init_c_math( void *J)
+void  mulle_js_init_javascript_math( JSContext *ctx)
 {
-   char   *s;
+   JSGCRef   math_ref;
 
+   JS_AddGCRef( ctx, &math_ref);
+
+   math_ref.val = mulle_js_math_object( ctx);
+   if( ! JS_IsException( math_ref.val))
    {
-      struct mulle_js_function_table   *p;
+      mulle_js_define_functions( ctx, math_ref.val, Math_function_table);
 
-      for( p = Math_function_table; p->name; ++p)
-      {
-         if( ! p->is_global)
-            continue;
-
-         s = strrchr( p->name, '_');
-         assert( s);
-         ++s;
-
-         js_newcfunction(J, p->f, p->name, p->n_args);
-         js_setglobal( J, p->name);
-      }
+      mulle_js_set_number_property( ctx, math_ref.val, "E", M_E);
+      mulle_js_set_number_property( ctx, math_ref.val, "LN10", M_LN10);
+      mulle_js_set_number_property( ctx, math_ref.val, "LN2", M_LN2);
+      mulle_js_set_number_property( ctx, math_ref.val, "LOG10E", M_LOG10E);
+      mulle_js_set_number_property( ctx, math_ref.val, "PI", M_PI);
+      mulle_js_set_number_property( ctx, math_ref.val, "SQRT1_2", M_SQRT1_2);
+      mulle_js_set_number_property( ctx, math_ref.val, "SQRT_2", M_SQRT2);
    }
 
-   def_global_constant( J, "M_E", M_E);
-   def_global_constant( J, "M_LN10", M_LN10);
-   def_global_constant( J, "M_LN2", M_LN2);
-   def_global_constant( J, "M_LOG10E", M_LOG10E);
-   def_global_constant( J, "M_PI", M_PI);
-   def_global_constant( J, "M_SQRT1_2", M_SQRT1_2);
-   def_global_constant( J, "M_SQRT_2", M_SQRT2);
+   JS_DeleteGCRef( ctx, &math_ref);
 }
 
+
+void  mulle_js_init_c_math( JSContext *ctx)
+{
+   struct mulle_js_function_table   *p;
+
+   for( p = Math_function_table; p->name; ++p)
+   {
+      if( ! p->is_global)
+         continue;
+
+      mulle_js_define_global_function( ctx, p->f, p->name, p->n_args);
+   }
+
+   mulle_js_define_global_number( ctx, M_E, "M_E");
+   mulle_js_define_global_number( ctx, M_LN10, "M_LN10");
+   mulle_js_define_global_number( ctx, M_LN2, "M_LN2");
+   mulle_js_define_global_number( ctx, M_LOG10E, "M_LOG10E");
+   mulle_js_define_global_number( ctx, M_PI, "M_PI");
+   mulle_js_define_global_number( ctx, M_SQRT1_2, "M_SQRT1_2");
+   mulle_js_define_global_number( ctx, M_SQRT2, "M_SQRT_2");
+}

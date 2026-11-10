@@ -13,10 +13,8 @@
 #define _mulle_graphics_j_s__export_h__
 
 
-#import "MulleJS+Canvas.h"
 #import "MulleJS+Layout.h"
 #import "MulleJS+Math.h"
-#import "MulleJS+MulleUI.h"
 #import "MulleObjCDeps+MulleGraphicsJS.h"
 
 

@@ -37,11 +37,11 @@
 
 #include "include.h"
 
-#define MULLE_JS_CGPOINT_TAG   "CGPoint"
+#include <mulle-geometry/CGBase.h>
 
 
 MULLE_GRAPHICS_JS_GLOBAL
-void   mulle_js_push_CGPoint( js_State *J, CGPoint point);
+JSValue   mulle_js_push_CGPoint( JSContext *ctx, CGPoint point);
 
 // ugliness...
 MULLE_GRAPHICS_JS_GLOBAL

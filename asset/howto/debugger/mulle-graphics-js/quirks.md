@@ -17,7 +17,9 @@
 
 - `src/mulle-js-cgcontext.m` marks `clearRect()` as `needs fixing`.
 - `measureText()` currently returns an object with only `width`.
-- `getImageData`, `putImageData`, `strokeText`, `toDataURL`, `textBaseline`, and shadow properties are TODO or absent in the bridge tables.
+- `strokeText`, `toDataURL`, `textBaseline`, and shadow properties are TODO or absent in the bridge tables.
+- `putImageData()` exists: it writes an `{ width, height, data }` block back, ignoring the transform, `globalAlpha` and the composite operation. If pixels do not change, check the rect against the canvas, not the compositing.
+- `getImageData()` exists and is the way to check what was really drawn: `{ width, height, data }` with straight RGBA bytes. If it returns `undefined`, the backend has no framebuffer readback (or the rect is outside the canvas), which is a different problem from a black image.
 - Debug these as local bridge limitations first, not as script mistakes.
 
 ## Images, patterns, and fonts need native cooperation

@@ -38,15 +38,25 @@
 #include "include.h"
 
 /*
- * add Math package (Math.cos, Math.PI) to mujs
+ * add Math package (Math.cos, Math.PI) to the context
  */
 MULLE_GRAPHICS_JS_GLOBAL
-void  mulle_js_init_javascript_math( void *J);
+void  mulle_js_init_javascript_math( JSContext *ctx);
 
 /*
- * add C global functions and constants like "cos", "M_PI" to mujs
+ * add C global functions and constants like "cos", "M_PI" to the context
  */
 MULLE_GRAPHICS_JS_GLOBAL
-void  mulle_js_init_c_math( void *J);
+void  mulle_js_init_c_math( JSContext *ctx);
+
+/*
+ * Seed Math.random. The same seed gives the same sequence, on every platform,
+ * which is what a reproducible demo needs. Never seeding is not an error: the
+ * first Math.random call then seeds from the clock, so two runs differ.
+ *
+ * One sequence per process, not per context.
+ */
+MULLE_GRAPHICS_JS_GLOBAL
+void  mulle_js_set_random_seed( unsigned long long seed);
 
 #endif

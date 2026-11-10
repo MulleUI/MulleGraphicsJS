@@ -76,5 +76,13 @@
 # define MULLE_GRAPHICS_JS_GLOBAL_VAR
 #endif
 
-/* You can add some more include statements here */
+/*
+ * MULLE_GRAPHICS_JS_GLOBAL is mulle-c11's, and a public header that declares a
+ * canvas function has to name the engine's context: mquickjs is what MulleJS
+ * carries, and the canvas is written against it. Both are C, so this stays a
+ * header .c and .m files can include alike.
+ */
+#include <mulle-c11/mulle-c11.h>
+#include <mquickjs.h>
+
 #endif

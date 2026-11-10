@@ -43,4 +43,15 @@
 
 
 @interface MulleJS( Math)
+
+//
+// Seed Math.random, so that a run can be repeated. The sequence is the same
+// on every platform and belongs to the process, not to one interpreter: seed
+// once at startup, before any script runs.
+//
+// Not seeding is not an error. The first Math.random call then seeds from the
+// clock, which is what makes two unseeded runs differ.
+//
++ (void) setRandomSeed:(unsigned long long) seed;
+
 @end

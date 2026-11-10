@@ -38,6 +38,6 @@
 #include "include.h"
 
 MULLE_GRAPHICS_JS_GLOBAL
-void  mulle_js_init_layout( void *J);
+void  mulle_js_init_layout( JSContext *ctx);
 
 #endif

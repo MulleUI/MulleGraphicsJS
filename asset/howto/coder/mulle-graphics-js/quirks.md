@@ -8,8 +8,10 @@
 
 ## The canvas surface is only a partial HTML5 clone
 
-- `src/mulle-js-cgcontext.m` marks several browser-style APIs as missing or partial: `getImageData`, `putImageData`, `strokeText`, `toDataURL`, `textBaseline`, and shadow properties are TODO or absent.
+- `src/mulle-js-cgcontext.m` marks several browser-style APIs as missing or partial: `strokeText`, `toDataURL`, `textBaseline`, and shadow properties are TODO or absent.
+- `putImageData()` is available and is the inverse of `getImageData()`: same `{ width, height, data }` shape, device pixels only, and it ignores the transform, `globalAlpha` and the composite operation, replacing the destination alpha instead of blending. It keeps one scratch texture per size and updates it in place, because uploading a frame per call is already the expensive part.
 - `measureText()` currently builds an object with only `width`.
+- `getImageData()` is available: it reads the framebuffer through `-readFramebufferBitmap:framebufferBitmapType:allocator:` and returns `{ width, height, data }` with straight, unpremultiplied, top-down RGBA bytes. A backend without framebuffer readback returns `undefined`, not a black image.
 - `clearRect()` is explicitly marked `needs fixing`, so do not assume browser-identical behavior without checking the C bridge.
 
 ## Fonts and patterns need native cooperation

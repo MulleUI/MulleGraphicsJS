@@ -252,7 +252,7 @@ These functions mirror NanoVG's C API and provide more direct control:
 
 **Global JavaScript Functions:**
 - `$(key)` - Retrieve Objective-C object by key (equivalent to `[mulleJS objectForKey:@"key"]`)
-- `loadImage(name, repetition)` - Load image from Objective-C environment
+- `loadImage(name, repetition)` - Load an image by host key or by file path
   - `name`: String key for the image asset
   - `repetition`: Optional string ("repeat", "repeat-x", "repeat-y", "no-repeat")
   - Returns: Image object usable with `createPattern()`
@@ -299,7 +299,7 @@ These functions mirror NanoVG's C API and provide more direct control:
 - Gradient objects returned by `createLinearGradient()` etc. are not directly assignable to `fillStyle`; they must be used as paint objects
 - The `$()` function returns `undefined` if the key doesn't exist; always check before use
 - String color parsing is case-insensitive but limited to common color names and hex formats
-- Images must be pre-registered in the Objective-C environment before `loadImage()` can find them
+- Images are loaded from a file path, or looked up by key when the host registered them
 - Pattern repetition flags must match between `loadImage()` and `createPattern()`
 - `NULL` in JavaScript (the global constant) is used for certain NanoVG function arguments (like `nvgText(..., NULL)`)
 
@@ -315,8 +315,9 @@ These functions mirror NanoVG's C API and provide more direct control:
 - Most Canvas 2D API methods work identically to browser implementations
 - Color strings are compatible (named colors, hex codes)
 - Gradients work similarly but NanoVG gradients offer more control
-- Some browser-specific features (like `getImageData`, `putImageData`) are not available
-- Focus on vector graphics and text; pixel manipulation is limited
+- `getImageData( sx, sy, sw, sh)` returns `{ width, height, data }` with straight RGBA bytes read back from the framebuffer, so a script can assert on what it drew.
+- `putImageData( img, dx, dy [, dirtyX, dirtyY, dirtyWidth, dirtyHeight])` writes such a block back. It ignores the transform, `globalAlpha` and the composite operation, replaces the destination pixels including their alpha, and leaves the fill style of the script alone.
+- Both are built from generic MulleGraphics calls, so they work on any backend that can draw an image and read a framebuffer
 
 ## 6. Integration Examples
 
