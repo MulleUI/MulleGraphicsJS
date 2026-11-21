@@ -57,3 +57,5 @@ coverage*.html
 *.gcda
 *.gcno
 *.old
+BUGREPORT-*.md
+FEATURE-*.md

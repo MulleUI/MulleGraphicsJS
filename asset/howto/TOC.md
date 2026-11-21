@@ -1,0 +1,7 @@
+# Table of contents
+
+| ID | Title | What it covers | Members | Updated | Tags |
+|---|---|---|---|---|---|
+| coder/mulle-graphics-js | mulle-graphics-js | Use this topic when you are changing the JavaScript-facing drawing bridge or embedding a `MulleJS` script into a MulleUI/MulleGraphics view. In this repository the recurring public surfaces are the `MulleJS` canvas bridge, the MulleUI object bridge, and the small math/layout helpers around them. | quirks,patterns | 2026-11-03 | canvas, cgcontext, cgpoint, cgroundedrect, createpattern, loadimage, math, measuretext, mullegraphicsjs, mullejs, quirks |
+| debugger/mulle-graphics-js | mulle-graphics-js | Use this topic when a MulleGraphicsJS script draws the wrong thing, cannot see native state, or behaves differently from browser canvas. In this repo most failures land in the `MulleJS(Canvas)` bridge, the `MulleJS(MulleUI)` object/image bridge, or the small math/layout helpers installed around them. | quirks,patterns | 2026-11-03 | cgcontext, clearrect, createpattern, debugger, loadimage, measuretext, mouselocation, mullegraphicsjs, mullejs, quirks |
+| verifier/mulle-graphics-js | mulle-graphics-js | Use this topic when user code embeds a MulleGraphicsJS script and you need to prove whether the Objective-C host seeded the bridge correctly. This repo adds no library-specific `MULLE_*TRACE` switches or extra verifier craft flags; the useful local hooks are the demo hosts, bridge stderr, and a few bridged native methods. |  | 2026-11-03 | calayerlog, cgcontext, clearrect, loadimage, measuretext |
