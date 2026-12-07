@@ -2,18 +2,14 @@
 
 Part of [MulleUI](https://github.com/MulleUI) — UIKit-shaped modular GUI libraries for mulle-objc.
 
-#### 🌟 MulleGraphicsJS javascript support
+#### Part of [MulleUI](https://github.com/MulleUI) — UIKit-shaped modular GUI libraries for mulle-objc.
 
 
 # MulleGraphicsJS
 
 #### 🌟 MulleGraphicsJS javascript support
 
-Generic JavaScript helpers for MulleGraphics: the `MulleJS(Math)` and
-`MulleJS(Layout)` categories and the small engine-facing utility layer.
-
-The Canvas 2D bridge now lives in
-[MulleGraphicsCanvasJS](https://github.com/MulleUI/MulleGraphicsCanvasJS).
+Do HTML5 canvas like drawing on MulleGraphics with Javascript.
 
 MulleJS builds on the MulleObjCStandardFoundation, so basic classes like
 NSString and NSArray are available.
@@ -28,6 +24,13 @@ NSString and NSArray are available.
 
 
 
+## Documentation & Guides
+
+* [Coder Guide](asset/howto/coder/mulle-graphics-js)
+* [Debugger Guide](asset/howto/debugger/mulle-graphics-js)
+* [Verifier Guide](asset/howto/verifier/mulle-graphics-js)
+
+
 
 
 ### You are here
@@ -40,7 +43,7 @@ NSString and NSArray are available.
 
 ## Add
 
-Use [mulle-sde](//github.com/mulle-sde) to add MulleGraphicsJS to your project:
+Use [mulle-sde](https://mulle-sde.github.io/) to add MulleGraphicsJS to your project:
 
 ``` sh
 mulle-sde add github:MulleUI/MulleGraphicsJS
@@ -59,14 +62,14 @@ Add `-isystem src/MulleUI` to your `CFLAGS` and compile all the sources that wer
 
 ## Install
 
-Use [mulle-sde](//github.com/mulle-sde) to build and install MulleGraphicsJS and all dependencies:
+Use [mulle-sde](https://mulle-sde.github.io/) to build and install MulleGraphicsJS and all dependencies:
 
 ``` sh
 mulle-sde install --prefix /usr/local \
    https://github.com/MulleUI/MulleGraphicsJS/archive/latest.tar.gz
 ```
 
-### Legacy Installation
+### Manual Installation
 
 Install the requirements:
 
@@ -74,7 +77,7 @@ Install the requirements:
 |----------------------------------------------|-----------------------
 | [MulleGraphics](https://github.com/MulleUI/MulleGraphics)             | Part of [MulleUI](https://github.com/MulleUI) — UIKit-shaped modular GUI libraries for mulle-objc.
 | [MulleJS](https://github.com/MulleUI/MulleJS)             | 🔰 MulleJS is a JavaScript interpreter for Objective-C
-| [mulle-objc-list](https://github.com/mulle-objc/mulle-objc-list)             | 📒 Lists mulle-objc runtime information contained in executables.
+| [mulle-objc-tools](https://github.com/mulle-objc/mulle-objc-tools)             | 📒 Lists mulle-objc runtime information contained in executables.
 
 Download the latest [tar](https://github.com/MulleUI/MulleGraphicsJS/archive/refs/tags/latest.tar.gz) or [zip](https://github.com/MulleUI/MulleGraphicsJS/archive/refs/tags/latest.zip) archive and unpack it.
 
