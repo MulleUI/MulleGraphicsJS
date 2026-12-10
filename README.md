@@ -1,7 +1,5 @@
 # MulleGraphicsJS
 
-Part of [MulleUI](https://github.com/MulleUI) — UIKit-shaped modular GUI libraries for mulle-objc.
-
 #### Part of [MulleUI](https://github.com/MulleUI) — UIKit-shaped modular GUI libraries for mulle-objc.
 
 
@@ -43,22 +41,188 @@ NSString and NSArray are available.
 
 ## Add
 
-Use [mulle-sde](https://mulle-sde.github.io/) to add MulleGraphicsJS to your project:
+
+
+
+
+### Add MulleGraphicsJS as a cmake subproject
+
+In your code include its header:
+
+``` c
+#include <MulleGraphicsJS/MulleGraphicsJS.h>
+```
+
+Add MulleGraphicsJS and its dependencies to your `CMakeLists.txt` with
+[FetchContent](https://cmake.org/cmake/help/latest/module/FetchContent.html):
+
+``` cmake
+include( FetchContent)
+
+include_directories( SYSTEM "${CMAKE_BINARY_DIR}/include")
+
+set( STDTHREADS_TAG "master" CACHE STRING "branch or tag to fetch stdthreads from")
+
+FetchContent_Declare( STDTHREADS
+   GIT_REPOSITORY 
+   GIT_TAG        "${STDTHREADS_TAG}")
+FetchContent_MakeAvailable( STDTHREADS)
+
+set( PTHREAD_TAG "master" CACHE STRING "branch or tag to fetch pthread from")
+
+FetchContent_Declare( PTHREAD
+   GIT_REPOSITORY 
+   GIT_TAG        "${PTHREAD_TAG}")
+FetchContent_MakeAvailable( PTHREAD)
+
+set( MULLE__CORE_TAG "master" CACHE STRING "branch or tag to fetch mulle-core from")
+
+FetchContent_Declare( MULLE__CORE
+   GIT_REPOSITORY https://github.com/mulle-core/mulle-core.git
+   GIT_TAG        "${MULLE__CORE_TAG}")
+FetchContent_MakeAvailable( MULLE__CORE)
+
+set( ZLIB_TAG "master" CACHE STRING "branch or tag to fetch zlib from")
+
+FetchContent_Declare( ZLIB
+   GIT_REPOSITORY https://github.com/madler/zlib.git
+   GIT_TAG        "${ZLIB_TAG}")
+FetchContent_MakeAvailable( ZLIB)
+
+set( MULLE__GFX_TAG "master" CACHE STRING "branch or tag to fetch mulle-gfx from")
+
+FetchContent_Declare( MULLE__GFX
+   GIT_REPOSITORY https://github.com/mulle-gfx/mulle-gfx.git
+   GIT_TAG        "${MULLE__GFX_TAG}")
+FetchContent_MakeAvailable( MULLE__GFX)
+
+set( MULLE__CORE__ALL__LOAD_TAG "master" CACHE STRING "branch or tag to fetch mulle-core-all-load from")
+
+FetchContent_Declare( MULLE__CORE__ALL__LOAD
+   GIT_REPOSITORY https://github.com/mulle-core/mulle-core-all-load.git
+   GIT_TAG        "${MULLE__CORE__ALL__LOAD_TAG}")
+FetchContent_MakeAvailable( MULLE__CORE__ALL__LOAD)
+
+set( MULLE__OBJC__RUNTIME_TAG "master" CACHE STRING "branch or tag to fetch mulle-objc-runtime from")
+
+FetchContent_Declare( MULLE__OBJC__RUNTIME
+   GIT_REPOSITORY https://github.com/mulle-objc/mulle-objc-runtime.git
+   GIT_TAG        "${MULLE__OBJC__RUNTIME_TAG}")
+FetchContent_MakeAvailable( MULLE__OBJC__RUNTIME)
+
+set( MULLE__OBJC__DEBUG_TAG "master" CACHE STRING "branch or tag to fetch mulle-objc-debug from")
+
+FetchContent_Declare( MULLE__OBJC__DEBUG
+   GIT_REPOSITORY https://github.com/mulle-objc/mulle-objc-debug.git
+   GIT_TAG        "${MULLE__OBJC__DEBUG_TAG}")
+FetchContent_MakeAvailable( MULLE__OBJC__DEBUG)
+
+set( MULLE__OBJC__CC_TAG "master" CACHE STRING "branch or tag to fetch mulle-objc-cc from")
+
+FetchContent_Declare( MULLE__OBJC__CC
+   GIT_REPOSITORY https://github.com/mulle-cc/mulle-objc-cc.git
+   GIT_TAG        "${MULLE__OBJC__CC_TAG}")
+FetchContent_MakeAvailable( MULLE__OBJC__CC)
+
+set( MULLEOBJC_TAG "master" CACHE STRING "branch or tag to fetch MulleObjC from")
+
+FetchContent_Declare( MULLEOBJC
+   GIT_REPOSITORY https://github.com/mulle-objc/MulleObjC.git
+   GIT_TAG        "${MULLEOBJC_TAG}")
+FetchContent_MakeAvailable( MULLEOBJC)
+
+set( MULLEUIBASE_TAG "master" CACHE STRING "branch or tag to fetch MulleUIBase from")
+
+FetchContent_Declare( MULLEUIBASE
+   GIT_REPOSITORY https://github.com/MulleUI/MulleUIBase.git
+   GIT_TAG        "${MULLEUIBASE_TAG}")
+FetchContent_MakeAvailable( MULLEUIBASE)
+
+set( M_TAG "master" CACHE STRING "branch or tag to fetch m from")
+
+FetchContent_Declare( M
+   GIT_REPOSITORY m
+   GIT_TAG        "${M_TAG}")
+FetchContent_MakeAvailable( M)
+
+set( MULLECG_TAG "master" CACHE STRING "branch or tag to fetch MulleCG from")
+
+FetchContent_Declare( MULLECG
+   GIT_REPOSITORY https://github.com/MulleUI/MulleCG.git
+   GIT_TAG        "${MULLECG_TAG}")
+FetchContent_MakeAvailable( MULLECG)
+
+set( MULLECA_TAG "master" CACHE STRING "branch or tag to fetch MulleCA from")
+
+FetchContent_Declare( MULLECA
+   GIT_REPOSITORY https://github.com/MulleUI/MulleCA.git
+   GIT_TAG        "${MULLECA_TAG}")
+FetchContent_MakeAvailable( MULLECA)
+
+set( MULLEGRAPHICS_TAG "master" CACHE STRING "branch or tag to fetch MulleGraphics from")
+
+FetchContent_Declare( MULLEGRAPHICS
+   GIT_REPOSITORY https://github.com/MulleUI/MulleGraphics.git
+   GIT_TAG        "${MULLEGRAPHICS_TAG}")
+FetchContent_MakeAvailable( MULLEGRAPHICS)
+
+set( CRAFTINFO_MULLE__QUICKJS__CRAFTINFO_TAG "master" CACHE STRING "branch or tag to fetch craftinfo/mulle-quickjs-craftinfo from")
+
+FetchContent_Declare( CRAFTINFO_MULLE__QUICKJS__CRAFTINFO
+   GIT_REPOSITORY 
+   GIT_TAG        "${CRAFTINFO_MULLE__QUICKJS__CRAFTINFO_TAG}")
+FetchContent_MakeAvailable( CRAFTINFO_MULLE__QUICKJS__CRAFTINFO)
+
+set( MATH_TAG "master" CACHE STRING "branch or tag to fetch math from")
+
+FetchContent_Declare( MATH
+   GIT_REPOSITORY 
+   GIT_TAG        "${MATH_TAG}")
+FetchContent_MakeAvailable( MATH)
+
+set( MULLEFOUNDATIONBASE_TAG "master" CACHE STRING "branch or tag to fetch MulleFoundationBase from")
+
+FetchContent_Declare( MULLEFOUNDATIONBASE
+   GIT_REPOSITORY https://github.com/MulleFoundation/MulleFoundationBase.git
+   GIT_TAG        "${MULLEFOUNDATIONBASE_TAG}")
+FetchContent_MakeAvailable( MULLEFOUNDATIONBASE)
+
+set( MULLE__QUICKJS_TAG "objective-c" CACHE STRING "branch or tag to fetch mulle-quickjs from")
+
+FetchContent_Declare( MULLE__QUICKJS
+   GIT_REPOSITORY https://github.com/MulleWeb/mulle-quickjs.git
+   GIT_TAG        "${MULLE__QUICKJS_TAG}")
+FetchContent_MakeAvailable( MULLE__QUICKJS)
+
+set( MULLEJS_TAG "master" CACHE STRING "branch or tag to fetch MulleJS from")
+
+FetchContent_Declare( MULLEJS
+   GIT_REPOSITORY https://github.com/MulleUI/MulleJS.git
+   GIT_TAG        "${MULLEJS_TAG}")
+FetchContent_MakeAvailable( MULLEJS)
+
+set( MULLE__OBJC__TOOLS_TAG "master" CACHE STRING "branch or tag to fetch mulle-objc-tools from")
+
+FetchContent_Declare( MULLE__OBJC__TOOLS
+   GIT_REPOSITORY https://github.com/mulle-objc/mulle-objc-tools.git
+   GIT_TAG        "${MULLE__OBJC__TOOLS_TAG}")
+FetchContent_MakeAvailable( MULLE__OBJC__TOOLS)
+
+set( MULLEGRAPHICSJS_TAG "master" CACHE STRING "branch or tag to fetch MulleGraphicsJS from")
+
+FetchContent_Declare( MULLEGRAPHICSJS
+   GIT_REPOSITORY https://github.com/MulleUI/MulleGraphicsJS.git
+   GIT_TAG        "${MULLEGRAPHICSJS_TAG}")
+FetchContent_MakeAvailable( MULLEGRAPHICSJS)
+
+target_link_libraries( ${PROJECT_NAME} PUBLIC MulleGraphicsJS)
+```
+
+Or add to your mulle-sde project with:
 
 ``` sh
 mulle-sde add github:MulleUI/MulleGraphicsJS
 ```
-
-To only add the sources of MulleGraphicsJS with dependency
-sources use [clib](https://github.com/clibs/clib):
-
-
-``` sh
-clib install --out src/MulleUI MulleUI/MulleGraphicsJS
-```
-
-Add `-isystem src/MulleUI` to your `CFLAGS` and compile all the sources that were downloaded with your project.
-
 
 ## Install
 
