@@ -24,6 +24,7 @@ NSString and NSArray are available.
 
 ## Documentation & Guides
 
+* [API Summary](asset/dox/api/toc)
 * [Coder Guide](asset/howto/coder/mulle-graphics-js)
 * [Debugger Guide](asset/howto/debugger/mulle-graphics-js)
 * [Verifier Guide](asset/howto/verifier/mulle-graphics-js)
